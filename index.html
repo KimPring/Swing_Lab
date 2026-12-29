@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>SWING LAB · 스윙 피드백</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0a0e14;--panel:#121922;--edge:#28313c;--weak:#a2afbf;--fg:#f0f5fa;--mint:#62ebc9;--orange:#ffac6c;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Segoe UI Variable','Segoe UI',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.025em;word-break:keep-all}
+button,select,input{font:inherit;cursor:pointer;color:inherit;letter-spacing:inherit}button,select{border:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 9px;height:36px;border-radius:8px;white-space:nowrap;font-size:.875rem;font-weight:600;transition:background .14s,color .14s}
+button:hover,select:hover{background:#ffffff10;color:white}button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}svg,i{display:block;flex:none}i{font-style:normal}.wrap{max-width:1480px;width:93%;margin:auto}
+header{border-bottom:1px solid #232a33;background:#0d1219}.bar,.brand,.intro,.details,.controls,.actions,.caption,.charttitle,.foot,.foot>span,.modaltitle{display:flex;align-items:center}
+.bar{height:70px;gap:16px}.brand{gap:7px}.mark{height:38px;color:var(--mint)}.brand strong{font:bold italic 1.47rem/1 Arial,sans-serif;letter-spacing:-.055em}.brand strong span{color:var(--mint);margin-left:3px}.tag{font-size:.87rem;color:var(--weak);font-weight:600;padding-left:18px;border-left:1px solid #34404c}
+.spacer{flex:1}.open{background:var(--mint);color:#072c26;height:38px;padding:0 16px;font-weight:700}.open:hover{background:#94f6db;color:#062721}
+.quiet,.foot{color:var(--weak)}.intro{margin:24px 0 18px;gap:18px}h1,h2{font-weight:700;margin:0;letter-spacing:-.045em}h1{font-size:1.6rem}h2{font-size:1.25rem}.details{gap:12px;color:var(--weak);font-size:.875rem;padding-top:5px;font-weight:500;min-width:0}.details span+span{padding-left:12px;border-left:1px solid #32404e;line-height:1}#filename{max-width:27vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#ced8e2}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,29vw,410px);gap:20px;min-height:clamp(608px,calc(100svh - 222px),810px)}
+section,aside,dialog{background:var(--panel);border:1px solid var(--edge);border-radius:17px;overflow:hidden}section,aside,.analysis,.plot{display:flex;flex-direction:column}
+#viewport{isolation:isolate;position:relative;overflow:hidden;flex:1;min-height:450px;background:radial-gradient(ellipse at 46% 42%,#1c303e,#111e2a 56%,#0e1822 82%)}
+canvas{width:100%;height:100%;position:absolute;display:block;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.overlay,.zoom,#layers{position:absolute;display:flex;gap:6px}.overlay{left:18px;right:18px;top:17px;justify-content:space-between;pointer-events:none}
+nav,.tools,#layers{display:flex;align-items:center;gap:2px;border-radius:10px;padding:3px;background:#0a111adb;backdrop-filter:blur(12px);border:1px solid #ffffff14;color:#b0c0ce;pointer-events:auto}
+nav button,.tools button,#layers button{height:32px;border-radius:6px}
+nav button{padding:0 12px}nav button[aria-pressed=true]{color:var(--mint);background:#1d3939}
+.tools button{width:33px;padding:0}.zoom{right:18px;top:50%;transform:translateY(-50%);flex-direction:column}
+#layers{bottom:17px;left:18px;background:#0b131ecf}#layers button{font-weight:500;font-size:.82rem;color:#e1e7ef;padding:0 10px}#layers b{height:8px;width:8px;background:currentColor;border-radius:50%}
+[data-layer=trail] b{color:var(--mint)}[data-layer=travel] b{color:var(--orange)}#layers button[aria-pressed=false]{color:#7e8b98;text-decoration:line-through}#layers button[aria-pressed=false] b{background:transparent;border:1px solid #718092}
+.transport{padding:10px 24px 19px;border-top:1px solid var(--edge);background:#131a24}
+.rail{position:relative;height:49px;padding:0 7px}.rail input{appearance:none;position:absolute;inset:0;width:100%;margin:0;opacity:0}.rail:focus-within #base{box-shadow:0 0 0 2px #b3ffe848}
+#base{position:relative;top:26px;height:5px;border-radius:4px;background:#354352}#progress{height:100%;background:var(--mint);border-radius:4px}
+#pin,#marker{position:absolute;top:50%;transform:translate(-50%,-50%)}#pin{height:14px;width:14px;border-radius:50%;background:#f4fffc;box-shadow:0 0 0 3px #5ae3be38}
+#marker{height:15px;width:2px;background:var(--orange)}#marker span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.75rem;font-weight:700;white-space:nowrap;color:var(--orange)}
+.controls{gap:10px;margin-top:3px}.controls button{color:#dae3ee}.actions{gap:2px}.actions button{width:36px}
+#play{border-radius:50%;height:42px;width:42px;background:var(--mint);color:#102a29;margin:0 3px}#play:hover{background:#98f8dc}
+.time{font-variant-numeric:tabular-nums;font-size:.91rem;font-weight:600;white-space:nowrap}.time #total{color:#91a0b2;font-weight:400;margin-left:7px}
+#toHit{border:1px solid #3b4756;font-size:.85rem;padding:0 12px;color:#f0f4f8}#toHit i{color:var(--orange)}.speed{position:relative}.speed select{appearance:none;font-weight:600;padding:0 24px 0 10px;color:var(--fg)}.speed i{position:absolute;top:11px;right:6px;pointer-events:none}.speed option{background:#18232f}#loop[aria-pressed=true]{color:var(--mint);background:#1c3737}
+#tabs{display:flex;gap:18px;min-height:60px;border-bottom:1px solid var(--edge);padding:0 23px}
+#tabs button{border-radius:0;height:100%;color:var(--weak);border-bottom:2px solid transparent;font-size:.99rem;padding:0 4px}#tabs button[aria-pressed=true]{color:var(--mint);border-color:currentColor}
+.analysis{flex:1;padding:20px 24px 22px}.caption,.charttitle,.modaltitle,.foot{justify-content:space-between}
+.caption{font-size:.85rem;color:var(--weak);font-weight:500}#status{font-size:.81rem;border-radius:6px;padding:3px 9px;background:#1b3736;color:var(--mint);font-weight:600;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#numbers{display:grid;grid-template-columns:1fr 1fr;gap:19px 13px;margin:19px 0 20px}
+.metric span{display:block;font-size:.875rem;color:#afbdcc;margin-bottom:3px}
+.metric strong{font:600 clamp(1.88rem,2.45vw,2.25rem)/1.12 'Segoe UI Variable Display','Segoe UI',Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.metric small{color:#9eadbc;font-size:.84rem;margin-left:5px;font-weight:500}.metric:first-child strong{color:var(--mint)}
+#extras{display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:14px 0}
+#extras div{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.9rem}#extras span{color:#a8b5c5}#extras b{font-weight:600;color:#e0e8f1;font-variant-numeric:tabular-nums}
+.plot{margin:18px 0 14px;flex:1}.charttitle{font-size:.92rem;font-weight:600}.charttitle b{font-size:.93rem;color:var(--mint);font-variant-numeric:tabular-nums}
+#chartbox{position:relative;flex:1;min-height:115px;margin-top:7px}#chart{cursor:crosshair}.note{display:flex;gap:10px;color:#c0cedc;background:#1a2531;padding:13px 14px;border-radius:10px;font-size:.89rem;line-height:1.6;align-items:start;overflow-wrap:anywhere}.note i{color:var(--mint);margin-top:2px}.note strong{color:#edf7fa;font-weight:600}
+.foot{gap:10px;margin:10px 2px 18px;font-size:.805rem}.foot>span{gap:6px}#caution{font-size:inherit;font-weight:400;padding:0 3px;white-space:normal;text-align:left;height:auto;min-height:32px}
+#panel.big{position:fixed;inset:0;z-index:5;border:0;border-radius:0}body:has(.big){overflow:hidden}#panel.big #viewport{min-height:0}
+dialog{color:var(--fg);padding:23px 26px;max-width:min(535px,93vw);max-height:86svh;overflow:auto;scrollbar-width:thin}dialog::backdrop{background:#030609bf;backdrop-filter:blur(5px)}#notes h3{margin:19px 0 4px;color:var(--mint);font-size:.97rem}#notes p{margin:0;color:#c8d4df;font-size:.92rem;line-height:1.72}#message{position:fixed;z-index:10;bottom:40px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#fff2e5;color:#4a2b1b;font-weight:600;padding:13px 20px;border-radius:10px}
+@media(min-width:1001px) and (max-height:830px){
+ .bar{height:58px}.intro{margin:13px 0}h1{font-size:1.4rem}.workspace{min-height:max(555px,calc(100svh - 175px))}#viewport{min-height:395px}
+ #tabs{min-height:50px}.analysis{padding:15px 21px}#numbers{gap:13px;margin:13px 0}.metric strong{font-size:1.9rem}
+ #extras{padding:11px 0;gap:7px}.plot{margin:12px 0}#chartbox{min-height:100px}.transport{padding:7px 19px 14px}.note{padding:10px 12px}
+}
+@media(max-width:1170px){.wrap{width:95%}.workspace{gap:14px;grid-template-columns:minmax(0,1fr) 338px}.analysis{padding-left:19px;padding-right:19px}nav button{padding:0 9px}.controls{gap:5px}.foot{font-size:.78rem}}
+@media(max-width:1000px){
+ .workspace{grid-template-columns:100%;gap:16px}#viewport{min-height:clamp(385px,56vw,500px)}
+ .analysis{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;padding:18px 22px}.caption,#numbers,#extras{grid-column:1}
+ #numbers{margin:0}.plot{grid-area:1/2/3/3;margin:0}.note{grid-area:3/2/4/3;align-self:center}#extras{border-bottom:none;padding-bottom:0}.foot{flex-wrap:wrap}.intro{margin:16px 0}.bar{height:60px}
+}
+@media(max-width:650px){
+ .wrap{width:94%}.bar{gap:8px}.brand strong{font-size:1.19rem}.mark{height:30px}.tag,#tips{display:none}.intro{display:grid;grid-template-columns:1fr auto;gap:3px 0}.intro .spacer{display:none}.details{grid-row:2;grid-column:1/3;padding:0;font-size:.8rem}#filename{max-width:46vw}h1{font-size:1.28rem}#help{height:30px;padding-right:2px}.open{height:35px;padding:0 11px}
+ #viewport{min-height:clamp(355px,88vw,440px)}.overlay{top:9px;left:9px;right:9px}.tools,nav,#layers{padding:2px;gap:0}nav button,.tools button{height:29px;font-size:.79rem;padding:0 7px}.tools button{width:29px}.zoom{right:9px}#layers{left:9px;bottom:9px}#layers button{font-size:.76rem;height:29px;padding:0 8px}
+ .transport{padding:6px 11px 13px}.rail{height:46px}.controls{gap:3px;justify-content:space-between}.actions{gap:0}#play{height:36px;width:36px;margin:0 1px}.actions button{width:29px;padding:0}#total{display:none}.time{font-size:.82rem}.controls .spacer{display:none}#toHit{padding:0 6px;height:32px;font-size:.79rem}#toHit i{display:none}.speed select{height:32px;font-size:.8rem;padding:0 18px 0 4px}.speed i{top:9px;right:0}#loop{padding:0 6px;height:32px}.analysis{display:flex;gap:15px;padding:15px 20px 20px}.note{align-self:stretch}#extras{border-bottom:1px solid var(--edge);padding-bottom:14px}#tabs{min-height:52px}.foot{margin-top:10px}
+}
+@media(max-width:385px){nav button{padding:0 5px}.overlay{left:5px;right:5px}.controls{gap:0}.transport{padding-left:6px;padding-right:6px}.tools button{width:26px}#example{font-size:.76rem;padding:0 2px}.open{font-size:.8rem}}
+
+
+:root{--violet:#c6a0ff}
+body:not(.paired) .pairOnly,.paired #compare,.paired .details,.paired #example,.paired .analysis{display:none!important}
+#compare,#leave{border:1px solid #364453;color:#e1e9f3;height:38px;padding:0 14px}
+#compare i{color:var(--mint)}
+.sources,.slot,.comparebar,.comparebar label,.modes,.plotbar,.live,.matrix>div{display:flex;align-items:center}
+.sources{gap:7px;min-width:0;max-width:68%}
+.slot{min-width:0;border:1px solid #31414e;background:#131b25;gap:9px;font-size:.875rem;color:#e1eaf5;max-width:min(26vw,340px);padding:0 12px 0 7px}
+.slot strong{color:var(--mint);background:#1c3c3c;border-radius:5px;padding:1px 7px;font-weight:700}
+.slot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot i,#swap{color:#98aabd}#changeB strong{color:var(--violet);background:#332846}
+.slot i svg{width:15px}#swap{padding:0 6px}
+.comparebar{gap:14px;padding:10px 17px;border-bottom:1px solid var(--edge);background:#121b25}
+.modes{background:#0b121a;padding:3px;border-radius:9px;gap:2px}.modes button{color:#aabaCA;font-size:.856rem;height:30px;padding:0 12px}
+.modes [aria-pressed=true]{background:#2b3b4b;color:white}
+.comparebar label,.plotbar{font-size:.83rem;color:#a6b4c6;gap:7px}.comparebar label span,.plotbar label{position:relative}
+.comparebar select,.plotbar select{appearance:none;height:32px;border:1px solid #314050;padding:0 26px 0 9px;color:#e0e8f2;font-size:.84rem}
+.comparebar i,.plotbar i{position:absolute;right:7px;top:9px;pointer-events:none}
+select option{background:#17222e;color:white}
+.paired #viewport{min-height:385px}
+.paired #panel.big #viewport{min-height:0}
+.paired #now{font-variant-numeric:tabular-nums}
+.paired #layers [data-layer] b{color:#dbeaf7}.paired #layers [data-layer=trail] b{background:linear-gradient(90deg,var(--mint) 50%,var(--violet) 50%)}
+.paired #layers [aria-pressed=false] b{background:transparent}
+#comparison{display:flex;flex-direction:column;flex:1;padding:15px 20px 18px;gap:15px;min-width:0}
+.matrix{font-size:.886rem;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.matrix>div{display:grid;grid-template-columns:minmax(102px,1.6fr) repeat(3,1fr);text-align:right;line-height:1.42;border-bottom:1px solid #26313e;padding:8px 0;gap:4px}
+.matrix>div:first-child{padding-top:0;padding-bottom:9px;font-size:.81rem;color:#9fb0c1}
+.matrix span:first-child{text-align:left;color:#c2cfdb;font-weight:500}
+.matrix span:last-child{color:#b7c3d3}
+.matrix small{font-size:.75rem;color:#99aabd;font-weight:400;margin-left:4px}
+.matrix b{font-weight:600}
+#liveA,.matrix>div>b:nth-child(2){color:var(--mint)}
+#liveB,.matrix>div>b:nth-child(3){color:var(--violet)}
+.dualplot{display:flex;flex:1;flex-direction:column}
+.live,.plotbar{justify-content:space-between}
+.plotbar select{font-size:.92rem;padding:0 24px 0 0;border:0}
+.plotbar label i{color:var(--mint);right:3px}
+.live{gap:10px;font-size:.86rem;font-variant-numeric:tabular-nums;margin:3px 0 6px}
+.live b{font-weight:600}.live span{color:#c4ced9}
+#plotbox{position:relative;flex:1;min-height:122px}
+#dual{cursor:crosshair}
+#compareNote{font-size:.85rem}.paired .note{padding:11px 12px}
+@media(min-width:1001px) and (max-height:830px){
+ #comparison{gap:10px;padding:12px 18px 14px}.matrix>div{padding:6px 0}#plotbox{min-height:98px}.paired #viewport{min-height:340px}.paired .note{padding:9px 12px}
+}
+@media(max-width:1170px){
+ .comparebar{gap:8px;padding:10px}.paired #comparison{padding-left:15px;padding-right:15px}.matrix>div{grid-template-columns:minmax(98px,1.7fr) repeat(3,1fr);font-size:.835rem;gap:2px}
+ .matrix small{margin-left:3px}.paired .intro{gap:12px}
+}
+@media(min-width:651px) and (max-width:1000px){
+ #comparison{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.matrix{grid-row:1/3}.paired .intro h1{font-size:1.32rem}.slot{max-width:23vw}.paired #viewport{min-height:420px}
+}
+@media(max-width:650px){
+ #compare,#leave{padding:0 10px;height:35px;font-size:.82rem}.bar{gap:6px}.brand{gap:3px}.brand strong{font-size:1.06rem}.mark{height:26px}
+ .sources{grid-column:1/3;grid-row:2;max-width:100%;gap:4px}.slot{max-width:none;flex:1;justify-content:flex-start;gap:6px;font-size:.81rem;padding-right:6px}.slot i{margin-left:auto}
+ .paired .intro{gap:9px 0;margin:12px 0}.comparebar{justify-content:space-between;gap:4px;padding:8px}
+ .comparebar .spacer{display:none}.comparebar label{gap:4px;font-size:.76rem}
+ .comparebar select{padding:0 18px 0 5px;font-size:.785rem}.comparebar i{right:2px}.modes button{font-size:.78rem;padding:0 7px}.modes{gap:0;padding:2px}
+ .paired #viewport{min-height:360px}.paired.bisect #viewport{min-height:clamp(515px,134vw,650px)}.paired.bisect #panel.big #viewport{min-height:0}
+ .paired .time{min-width:65px;text-align:center}.paired #toHit{font-size:.74rem}
+ .paired #comparison{padding:16px 19px;gap:14px}#plotbox{min-height:137px}
+ #example{font-size:.75rem;padding:0 3px}.bar:has(#example:not([hidden])) .brand strong{display:none}
+}
+@media(max-width:418px){.comparebar label{font-size:0;gap:0}.bar button i{display:none}.bar .open{font-size:.8rem;height:35px}.mark{height:24px}.brand strong{font-size:1rem}.paired #comparison{padding:13px 14px}}
+@media(max-width:355px){.mark{display:none}.bar:has(#example:not([hidden])) .brand{display:none}.modes button{font-size:.73rem;padding:0 4px}.bar{gap:4px}.comparebar{padding:6px 4px}.matrix>div{font-size:.78rem}}
+
+
+
+.home{color:#d2dde7;text-decoration:none;border:1px solid #3b4d5e;border-radius:8px;display:inline-flex;gap:7px;align-items:center;font-size:.88rem;font-weight:650;padding:0 13px;min-height:37px;white-space:nowrap}
+.home:hover{background:#1f3040}.home:focus-visible{outline:2px solid var(--mint)}.home svg{width:16px}
+body.empty main,body.empty .bar button,body:not(.empty) #start{display:none}
+.empty .tag{display:inline-flex}.empty .bar{height:74px}
+#start{max-width:1030px;display:flex;flex-direction:column;min-height:calc(100svh - 100px);justify-content:center;padding:40px 0 65px}
+.launch{display:flex;align-items:center;position:relative;border:1px solid #28404e;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 78% 46%,#1a3944,#111f2c 52%,#111c29 85%);padding:24px 4% 24px 7%;box-shadow:0 20px 80px #030e171f}
+.copy{flex:1;z-index:1}.kicker{font-size:.8rem;font-weight:bold;color:var(--mint);letter-spacing:.13em}
+.copy h1{font-size:clamp(2.35rem,4.4vw,3.6rem);line-height:1.2;margin:13px 0 19px;letter-spacing:-.061em}
+.copy p{font-size:1.07rem;color:#c3d1df;line-height:1.75;max-width:385px;margin:0 0 32px}
+#choose{font-size:1rem;padding:0 20px;height:48px;border-radius:10px;gap:10px}.hint{font-size:.87rem;color:#a3b8ca;margin-top:14px}
+.art{width:49%;margin-left:3%;height:auto;flex:none}.privacy{font-size:.9rem;color:#aabccb;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px}
+.dragging .launch,.dragging #panel{outline:2px dashed var(--mint);outline-offset:3px}
+:lang(ja){word-break:normal}
+@media(max-width:900px){.launch{padding:42px 4% 42px 5%}.art{width:44%;margin-left:1%}.copy p{font-size:1rem}}
+@media(max-width:700px){.bar .tag{display:none}.bar{gap:7px}.home{min-height:35px;padding:0 8px;font-size:.81rem}.home svg{display:none}
+ .bar button{padding:0 8px!important;font-size:.82rem!important}.bar button i{display:none}.bar .brand{gap:1px}.bar .brand strong{font-size:1.04rem}
+ body:not(.empty) .brand .mark{display:none}
+ .empty .bar{height:59px}#start{min-height:calc(100svh - 65px);padding:22px 0;max-width:480px}
+ .launch{flex-direction:column-reverse;padding:4px 6% 29px;text-align:center;border-radius:18px}
+ .art{width:min(72%,280px);margin:0}.copy h1{font-size:2.06rem;margin:5px 0 12px}
+ .copy p{font-size:.966rem;margin:0 auto 20px;line-height:1.65}
+ .hint,.privacy{font-size:.81rem}.privacy{margin:15px 2%;align-items:baseline;text-align:center}.privacy svg{display:none}
+ .copy{width:100%}#choose{width:100%}
+}
+@media(max-width:500px){body:not(.empty) .brand{display:none}body:not(.empty) .bar .spacer{order:1}.home{order:0}.bar button{order:2}
+ :lang(ja) .modes button{font-size:.74rem;padding:0 5px}
+ :lang(ja) .comparebar select{font-size:.73rem;padding-left:4px}
+ :lang(ja) nav button{font-size:.75rem;padding:0 5px}
+ :lang(ja) #toHit{padding:0 3px;font-size:.71rem}
+ :lang(ja) .time{font-size:.77rem}
+}
+@media(max-width:370px){:lang(ja) .comparebar{flex-wrap:wrap;justify-content:center}:lang(ja) .comparebar .modes{flex-basis:100%;justify-content:center}:lang(ja) .comparebar label{font-size:.76rem}
+ :lang(ja) .bar button{padding:0 5px!important;font-size:.75rem!important}}
+@media(max-width:350px){
+ .controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 4px}
+ .controls .actions{grid-column:span 2;justify-content:center}
+ .controls .time{justify-self:center}.controls #total{display:none}
+ .controls .speed{justify-self:center}.controls #loop{justify-self:center}
+ .controls #toHit{padding:0 4px}.overlay nav button{padding:0 4px}
+}
+
+
+body.coaching .analysis,body.coaching #comparison,body:not(.coaching) #coachBox,body:not(.coaching) #focusBand{display:none!important}
+#tabs{justify-content:space-between;gap:12px;height:56px;min-height:56px;padding:0 19px}#tabs button{flex:1}
+#coachBox,#coachContent{display:flex;flex-direction:column;flex:1}
+#coachBox{padding:16px 21px 13px}
+#coachOptions,.clipTools,#coachValues,#coachCue b{display:flex;align-items:center}
+#coachOptions{border:1px solid #243442;border-radius:10px;padding:3px;gap:3px;background:#0c141d;margin-bottom:19px}
+#coachOptions button{flex:1;color:#b7c5d3;height:32px;border-radius:7px}
+#coachOptions button[aria-pressed=true]{background:#22413f;color:var(--mint);box-shadow:inset 0 0 0 1px #59e1bf24}
+#coachSync{color:var(--orange);border:1px solid #ffac6c55;margin-bottom:12px}
+#coachTime{color:#a4b5c6;font-size:.78rem;white-space:nowrap}
+#coachKey{font-weight:600;color:#cddae6;font-size:.94rem}
+#coachValues{gap:16px;min-height:48px;font-variant-numeric:tabular-nums;margin:3px 0 6px}
+#coachValues span{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;color:var(--mint)}
+#coachValues strong{font:700 2.45rem/1.1 'Segoe UI',Arial,sans-serif;letter-spacing:-.05em}
+#coachValues small{font-size:.92rem;font-weight:500;color:#a6bacb}
+#coachValues.two strong{font-size:1.83rem}
+#coachValues b{font-size:.85rem}#coachValues b:empty{display:none}
+#coachValues #coachSecond{color:var(--violet)}
+#coachValues #coachDelta{display:flex;flex-direction:column;margin-left:auto;align-items:flex-end;gap:0;font-size:.75rem;color:#92aabd}
+#coachDiff{color:#eff5fb}
+#coachContent p{margin:0;line-height:1.58;font-size:.92rem;color:#d3deea;overflow-wrap:anywhere}
+#coachContent .charttitle{margin:15px 0 0;padding-top:12px;border-top:1px solid #283848;font-size:.86rem;color:#b7c9d9}
+#coachContent .charttitle b{font-size:.8rem}
+#coachGraph{flex:1;position:relative;min-height:126px}#coachChart{cursor:crosshair}
+.clipTools{gap:9px;margin:13px 0 16px}
+.clipTools button{border:1px solid #354658;font-size:.855rem}
+#clipPlay{flex:1.55;color:#081f21;background:var(--mint);border-color:transparent}
+#clipPlay:hover{background:#9ffbe0}#clipPlay svg{width:16px}
+#cueView{flex:1}
+#coachOptions button{padding:0 4px}
+#percentRow{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;border-top:1px solid #283848;font-size:.82rem;padding-top:8px;color:#aabacc}
+#percentData{white-space:pre-wrap;color:#e2edf6;font-weight:600;font-variant-numeric:tabular-nums}
+#coachBox.onSpot #coachSummary,#coachBox.onSpot #calcText{white-space:pre-line}
+#coachBox.onSpot #coachGraph{min-height:117px}
+#coachBox.onSpot #coachChart{cursor:default;touch-action:auto}
+#coachBox.onSpot .clipTools:has(#cueView[hidden]){margin:7px 0}
+#coachBox.onSpot #coachValues.two strong{font-size:clamp(1.29rem,1.82vw,1.78rem)}
+#coachBox.onSpot .charttitle{margin-top:10px;padding-top:9px}
+@media(max-width:440px){#coachBox.onSpot #coachValues.two strong{font-size:1.28rem}}
+@media(max-width:365px){#coachBox.onSpot #coachValues.two strong{font-size:1.09rem}}
+#cueJump{flex:1;border-color:#34485c}
+.clipTools button{padding:0 7px}
+.clipTools #cueJump,.clipTools #cueView{color:#dbe8f4}
+#clipPlay{gap:4px}
+@media(max-width:390px){.clipTools{gap:5px}.clipTools button{font-size:.78rem;padding:0 4px}#clipPlay i{display:none}}
+@media(max-width:330px){.clipTools{flex-wrap:wrap}.clipTools #clipPlay{flex-basis:100%}}
+#coachCue{padding:12px 14px 13px;background:#182733;border:1px solid #263b49;border-radius:10px}
+#coachCue b{font-size:.85rem;color:var(--mint);gap:7px;margin-bottom:4px}
+#coachCue #coachAdvice{font-size:.895rem;color:#dbe9f3}
+#coachFormula{margin-top:9px;color:#a8bacb;font-size:.84rem}
+#coachFormula summary{cursor:pointer;padding:4px 0}#coachFormula summary:hover{color:var(--mint)}
+#coachFormula p{color:#b6c7d8;font-size:.83rem;margin:3px 0 6px}
+#focusBand{height:13px;top:-4px;border:1px solid #7affd7a8;border-radius:3px;position:absolute;pointer-events:none;background:#52e4b838}
+#filename{color:var(--mint)}
+#localOnly{font-size:.79rem;color:#92a6ba}
+#home{color:#c5d3e1;font-size:.86rem}#home:hover{color:#fff}
+#demoLang{color:#aabccb;text-decoration:none;font-size:.83rem;font-weight:600;padding:6px 3px}
+#demoLang:hover{color:#fff}
+.demo .slot:disabled{cursor:default;opacity:1}.demo .slot i{display:none}
+@media(min-width:1001px){.workspace{grid-template-columns:minmax(0,1fr) clamp(367px,31vw,439px);gap:16px}}
+@media(max-width:1170px){#localOnly{display:none}#coachBox{padding-left:16px;padding-right:16px}}
+@media(max-height:830px) and (min-width:1001px){
+ #tabs{height:47px;min-height:47px}#coachBox{padding:12px 17px 9px}
+ #coachOptions{margin-bottom:12px}#coachOptions button{height:29px}
+ #coachValues{min-height:39px;margin:3px 0}#coachValues strong{font-size:2.13rem}
+ #coachContent .charttitle{margin-top:11px;padding-top:10px}#coachGraph{min-height:108px}
+ .clipTools{margin:9px 0 12px}#coachCue{padding:9px 12px}
+ #coachFormula{margin-top:5px}
+}
+@media(min-width:651px) and (max-width:1000px){
+ #coachContent{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;grid-template-rows:auto auto auto minmax(75px,1fr) auto auto}
+ #coachContent>*{grid-column:1}
+ #coachContent .charttitle{grid-area:1/2;align-self:center;border:none;padding:0;margin:0}
+ #coachGraph{grid-area:2/2/5/3}#coachCue{grid-area:4/1/6/2;align-self:start;margin-top:14px}
+ .clipTools{grid-area:5/2;margin:9px 0 0}#coachFormula{grid-area:6/1/7/3}
+}
+@media(max-width:760px){#demoLang{display:none}.tag{display:none}}
+@media(max-width:650px){
+ #coachBox{padding:14px 16px 10px}#tabs{height:49px;min-height:49px;gap:6px;padding:0 13px}
+ #tabs button{font-size:.93rem}#coachOptions{margin-bottom:15px}
+ #coachGraph{min-height:145px}#coachValues{gap:11px}#coachValues.two strong{font-size:1.65rem}
+ #coachKey{font-size:.87rem}#coachTime{font-size:.75rem}
+ #coachContent p{font-size:.91rem}
+}
+@media(max-width:500px){body.demo:not(.empty) .brand{display:flex}.bar button{order:1}.bar #home{order:0;padding:0 3px!important}}
+@media(max-width:370px){#coachBox{padding:12px}#coachOptions button{padding:0 5px}
+ #coachValues{gap:8px}#coachValues.two strong{font-size:1.38rem}#coachValues.two small{font-size:.75rem}
+ #coachValues span{gap:2px}.clipTools button{padding:0 5px;font-size:.8rem}#coachKey{font-size:.81rem}#coachTime{font-size:.72rem}}
+@media(max-width:340px){body.demo:not(.empty) .brand strong{font-size:.9rem}}
+
+
+@media(min-width:651px) and (max-width:1000px){#coachContent #percentRow{grid-area:4/2;align-self:end}#coachBox.onSpot #coachGraph{grid-area:2/2/4/3;min-height:150px}}
+
+@media(max-width:980px){.bar .tag{display:none}.bar{gap:8px}}
+@media(max-width:840px){#demoLang{display:none}.bar .mark{display:none}}
+@media(max-width:610px){body:not(.empty):not(.demo) .bar .brand{display:none}}
+@media(max-width:460px){body.demo:not(.empty) .bar .brand{display:none}.bar{gap:5px}.bar .home{margin-right:auto}}
+@media(max-width:390px){.bar button,.bar .home{padding:0 5px!important;font-size:.75rem!important}.bar{gap:3px}}
+</style>
+<body class="empty">
+<header><div class="wrap bar">
+<div class="brand"><svg class="mark" viewBox="0 0 44 40" aria-hidden="true"><path d="M4 22Q7 12 21 7L20 10Q12 14 10 20C8 28 25 26 39 15C31 27 12 34 6 29L1 32L4 25Z" fill="currentColor"/><circle cx="29" cy="11" r="7.5" fill="currentColor"/><path d="M25 5Q30 10 24 17M34 6Q29 11 34 16" fill="none" stroke="#101821" stroke-width="1.7"/></svg><strong>SWING<span>LAB</span></strong></div>
+<span class="tag">SnowRomance</span><div class="spacer"></div>
+<span id="localOnly"></span>
+<a id="demoLang" href="?lang=ja">日本語</a>
+<a class="home" id="gameList" href="/SnowRomance/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg>경기 목록</a>
+<button id="home" hidden>예시 보기</button>
+<button id="compare" title="현재 스윙 A와 비교할 스윙 B 열기"><i data-ic="compare"></i>스윙 비교</button>
+<button id="leave" class="pairOnly" title="스윙 A만 남기기"><i data-ic="close"></i>비교 종료</button>
+<button id="open" class="open" title="타격 로그 한 개 또는 비교할 로그 두 개 열기"><i data-ic="folder"></i>로그 열기</button><input id="file" type="file" accept=".json,.txt,application/json,text/plain" multiple hidden>
+</div></header>
+<button hidden id="choose"></button>
+<main class="wrap">
+<div class="intro"><h1 id="heading">스윙 리플레이</h1><div class="details"><span id="filename"></span><span id="stats"></span></div>
+<div class="sources pairOnly">
+ <button id="changeA" class="slot" aria-label="스윙 A 파일 교체"><strong>A</strong><span id="fileA"></span><i data-ic="folder"></i></button>
+ <button id="swap" title="A와 B 맞바꾸기" data-ic="swap"></button>
+ <button id="changeB" class="slot" aria-label="스윙 B 파일 교체"><strong>B</strong><span id="fileB"></span><i data-ic="folder"></i></button>
+</div>
+<div class="spacer"></div><button id="help" class="quiet"><i data-ic="info"></i>재현 기준</button></div>
+<div class="workspace">
+<section id="panel" aria-label="3D 리플레이">
+  <div class="comparebar pairOnly">
+    <div class="modes"><button id="over" aria-pressed="false">겹쳐 보기</button><button id="split" aria-pressed="true">나란히</button></div>
+    <div class="spacer"></div>
+    <label>시간 <span><select id="sync" aria-label="시간 정렬 기준"><option value="hit">임팩트</option><option value="start">기록 시작</option></select><i data-ic="down"></i></span></label>
+    <label>위치 <span><select id="origin" aria-label="위치 정렬 기준"><option value="hip">시작 골반</option><option value="world">원본 좌표</option></select><i data-ic="down"></i></span></label>
+  </div>
+  <div id="viewport">
+    <canvas id="view" aria-label="마우스나 손가락으로 회전할 수 있는 3차원 스윙 모션" tabindex="0"></canvas>
+    <div class="overlay"><nav id="cameras" aria-label="카메라 시점"><button data-view="free">3D</button><button data-view="catcher">포수</button><button data-view="pitcher">투수</button><button data-view="side">측면</button><button data-view="top">위</button><button data-view="flight">공 전체</button></nav>
+      <div class="tools"><button data-ic="reset" id="reset" title="시점 초기화"></button><button data-ic="expand" id="expand" title="화면 확대"></button></div>
+    </div>
+    <div class="zoom tools"><button id="plus" data-ic="plus" title="확대"></button><button id="minus" data-ic="minus" title="축소"></button></div>
+    <div id="layers" aria-label="화면에 표시할 항목">
+      <button data-layer="body"><b></b>골격</button><button data-layer="trail"><b></b>배트 궤적</button><button data-layer="travel"><b></b>공 궤적</button>
+    </div>
+  </div>
+  <div class="transport">
+    <div class="rail" id="rail"><div id="base"><div hidden id="focusBand"></div><div id="progress"></div><div id="marker"><span>임팩트</span></div><div id="pin"></div></div>
+      <input type="range" min="0" max="100" value="0" step="any" id="seek" aria-label="재생 위치">
+    </div>
+    <div class="controls">
+      <div class="actions"><button data-ic="prev" id="prev" title="한 프레임 뒤로 (←)"></button><button data-ic="play" id="play" title="재생 (Space)"></button><button id="next" data-ic="next" title="한 프레임 앞으로 (→)"></button></div>
+      <div class="time"><span id="now"></span><span id="total"></span></div>
+      <div class="spacer"></div>
+      <button id="toHit"><i data-ic="target"></i><span id="hitLabel">임팩트</span></button>
+      <div class="speed"><select id="rate" aria-label="재생 속도"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select><i data-ic="down"></i></div>
+      <button data-ic="loop" id="loop" aria-pressed="true" title="반복 재생"></button>
+    </div>
+  </div>
+</section>
+<aside>
+  <div id="tabs"><button id="coachTab" aria-pressed="true">피드백</button><button id="result" aria-pressed="false">타격 결과</button><button id="movement" aria-pressed="false">자세 변화</button></div>
+  <div id="coachBox">
+    <div id="coachOptions"></div>
+    <button hidden id="coachSync"></button>
+    <p class="note" hidden id="shortNote"></p>
+    <div id="coachContent">
+      <div class="caption"><span id="coachKey"></span><span id="coachTime"></span></div>
+      <div id="coachValues" aria-live="polite">
+        <span><b id="coachA"></b><strong id="coachValue"></strong><small id="coachUnit"></small></span>
+        <span hidden id="coachSecond"><b>B</b><strong id="coachValueB"></strong><small id="coachUnitB"></small></span>
+        <span id="coachDelta" hidden>B − A <b id="coachDiff"></b></span>
+      </div>
+      <p id="coachSummary"></p>
+      <div class="charttitle"><span id="chartMetric"></span><b id="coachCursor"></b></div>
+      <div id="coachGraph"><canvas id="coachChart" aria-label="피드백 구간 그래프"></canvas></div>
+      <div id="percentRow" hidden><span id="percentLabel"></span><b id="percentData"></b></div>
+      <div class="clipTools"><button id="clipPlay"><i id="clipIcon"></i><span id="clipText"></span></button><button id="cueJump"></button><button id="cueView"></button></div>
+      <div id="coachCue"><b><i data-ic="insight"></i><span id="cueTitle"></span></b><p id="coachAdvice"></p></div>
+      <details id="coachFormula"><summary id="calcLabel"></summary><p id="calcText"></p></details>
+    </div>
+  </div>
+
+  <div id="comparison" class="pairOnly">
+    <div class="matrix" id="matrix"></div>
+    <div class="dualplot">
+     <div class="plotbar"><label><select id="measure" aria-label="비교 그래프 항목">
+       <option value="tip">배트 끝 높이</option><option value="angle">배트 기울기</option><option value="head">머리 높이 변화</option><option value="hips">골반 높이 변화</option><option value="shoulders">어깨선 회전</option><option value="turn">골반선 회전</option>
+     </select><i data-ic="down"></i></label><span id="unit"></span></div>
+     <div class="live"><b id="liveA"></b><b id="liveB"></b><span id="liveDelta"></span></div>
+     <div id="plotbox"><canvas id="dual" aria-label="두 스윙의 변화 비교 그래프. 드래그하면 두 스윙이 함께 이동합니다."></canvas></div>
+    </div>
+    <div class="note"><i data-ic="info"></i><div id="compareNote"></div></div>
+  </div>
+  <div class="analysis">
+    <div class="caption"><span id="subject"></span><span id="status"></span></div>
+    <div id="numbers"></div>
+    <div id="extras"></div>
+    <div class="plot">
+      <div class="charttitle"><span id="chartname"></span><b id="readout"></b></div>
+      <div id="chartbox"><canvas id="chart" aria-label="시계열 그래프. 원하는 구간을 누르면 해당 시점으로 이동합니다."></canvas></div>
+    </div>
+    <div class="note"><i data-ic="insight"></i><div id="insight"></div></div>
+  </div>
+</aside>
+</div>
+<div class="foot"><span id="tips"><i data-ic="mouse"></i>드래그로 회전 · 휠로 확대 · 방향키로 프레임 이동</span><button id="caution"><i data-ic="info"></i><span id="warning"></span></button></div>
+</main>
+<dialog id="guide">
+  <div class="modaltitle"><h2>스윙을 재현한 방법</h2><button id="close" data-ic="close" title="닫기"></button></div>
+  <div id="notes"></div>
+</dialog>
+<div id="message" role="alert" hidden></div>
+
+<script>'use strict';
+if(/^\/swing_lab\/?$/i.test(location.pathname) && location.pathname!=='/swing_lab' && location.hostname==='kimpring.github.io'){
+  history.replaceState(history.state,'','/swing_lab'+location.search+location.hash);
+}
+const JA=new URLSearchParams(location.search).get('lang')==='ja';
+if(JA){
+  document.documentElement.lang='ja';
+  const ui={"임팩트":"インパクト","스윙 비교":"スイング比較","타격 ":"打撃 ","초":"秒","머리 높이":"頭の高さ","골반 높이":"腰の高さ","어깨선 회전":"肩の回転","골반선 회전":"腰の回転","배트 기울기":"バットの傾き","스윙 리플레이":"スイング再生","타격":"打撃","기록":"記録","머리 높이 변화":"頭の高さの変化","재생 (Space)":"再生 (Space)","화면 확대":"画面拡大","현재 스윙 A와 비교할 스윙 B 열기":"Aと比較するスイングBを開く","스윙 A만 남기기":"Aのみ残す","타격 로그 한 개 또는 비교할 로그 두 개 열기":"スイングログを1つまたは比較用に2つ開く","스윙 A 파일 교체":"Aのファイルを変更","A와 B 맞바꾸기":"AとBの入れ替え","스윙 B 파일 교체":"Bのファイルを変更","3D 리플레이":"3Dリプレイ","시간 정렬 기준":"時間の基準","위치 정렬 기준":"位置の基準","마우스나 손가락으로 회전할 수 있는 3차원 스윙 모션":"マウスや指で回転できる3Dスイング","카메라 시점":"カメラの視点","시점 초기화":"視点を戻す","확대":"拡大","축소":"縮小","화면에 표시할 항목":"表示項目","재생 위치":"再生位置","한 프레임 뒤로 (←)":"1コマ戻る (←)","한 프레임 앞으로 (→)":"1コマ進む (→)","재생 속도":"再生速度","반복 재생":"繰り返し","비교 그래프 항목":"比較グラフの項目","두 스윙의 변화 비교 그래프. 드래그하면 두 스윙이 함께 이동합니다.":"2つのスイングを比較するグラフ。ドラッグで同時に移動します。","시계열 그래프. 원하는 구간을 누르면 해당 시점으로 이동합니다.":"時系列グラフ。押した時点に移動します。","닫기":"閉じる","SWING LAB · 스윙 피드백":"SWING LAB · VR野球 スイング分析","경기 목록":"試合一覧","비교 종료":"比較終了","로그 열기":"ログを開く","스윙 분석":"スイング分析","연습 모드에서 저장한 로그로 스윙을 3D로 돌려보세요. 두 개를 열면 임팩트에 맞춰 궤적과 자세를 비교할 수 있어요.":"練習モードで保存したログからスイングを3Dで再生します。2つ開くと、インパクトを揃えて軌跡や姿勢を比較できます。","스윙 로그 열기":"スイングログを開く","TXT 또는 JSON · 1~2개 · 여기에 끌어놓기":"TXTまたはJSON · 1〜2件 · ここにドロップ","파일은 이 브라우저에서만 분석하며 서버에 저장하지 않아요.":"ファイルはブラウザ内だけで分析し、サーバーに保存しません。","재현 기준":"再現方法","겹쳐 보기":"重ねて表示","나란히":"並べて表示","시간":"時間","기록 시작":"記録開始","위치":"位置","시작 골반":"初期腰位置","원본 좌표":"元の座標","포수":"捕手","투수":"投手","측면":"横","위":"上","공 전체":"全軌道","골격":"骨格","배트 궤적":"バット軌跡","공 궤적":"球の軌跡","타격 결과":"打撃結果","자세 변화":"姿勢変化","배트 끝 높이":"バット先端の高さ","골반 높이 변화":"腰の高さの変化","드래그로 회전 · 휠로 확대 · 방향키로 프레임 이동":"ドラッグで回転 · ホイールで拡大 · 矢印キーでコマ送り","스윙을 재현한 방법":"スイングの再現方法"};
+  const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let el=walker.currentNode;if(el.parentElement?.matches('script,style'))continue;const key=el.data.trim();if(Object.hasOwn(ui,key))el.data=el.data.replace(key,ui[key])}
+  for(const el of document.querySelectorAll('[aria-label],[title]'))for(const prop of ['aria-label','title']){const key=el.getAttribute(prop);if(key&&Object.hasOwn(ui,key))el.setAttribute(prop,ui[key])}
+}
+'use strict';
+const {min,max,abs,hypot,round,PI,cos,sin,atan2,acos,sqrt,floor,ceil}=Math,deg=PI/180;
+const finite=Number.isFinite,clamp=(v,a,b)=>max(a,min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),scale=(a,s)=>a.map(v=>v*s);
+const interp=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t)),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mag=a=>hypot(...a);
+const unit=v=>scale(v,1/(mag(v)||1)),dist=(a,b)=>mag(sub(a,b));
+const vec=v=>Array.isArray(v)&&v.length===3&&v.every(x=>finite(x)&&abs(x)<1e6);
+const axisAngle=(a,r)=>[...scale(a,sin(r/2)),cos(r/2)];
+function mul([x,y,z,w],[a,b,c,d]){return [w*a+x*d+y*c-z*b,w*b+y*d+z*a-x*c,w*c+z*d+x*b-y*a,w*d-x*a-y*b-z*c]}
+function euler([x,y,z]){
+  return mul(mul(axisAngle([0,1,0],y*deg),axisAngle([1,0,0],x*deg)),axisAngle([0,0,1],z*deg));
+}
+function slerp(a,b,t){
+  let d=dot(a,b); if(d<0){b=scale(b,-1);d=-d}
+  if(d>.9995)return unit(interp(a,b,t));
+  let v=acos(clamp(d,-1,1));
+  return add(scale(a,sin((1-t)*v)/sin(v)),scale(b,sin(t*v)/sin(v)));
+}
+const rotate=(q,v)=>mul(mul(q,[...v,0]),[-q[0],-q[1],-q[2],q[3]]).slice(0,3);
+function nearest(p,a,b){
+  let v=sub(b,a), t=clamp(dot(sub(p,a),v)/(dot(v,v)||1),0,1);
+  return add(a,scale(v,t));
+}
+function parse(d){
+  if(d?.kind!=='batting-replay'||d.version!==1)throw Error((JA?"batting-replay バージョン1のJSONを選んでください。":'batting-replay 버전 1의 JSON을 선택해 줘.'));
+  const {frameCount:n,frameDelta:dt,ballPos:balls,batPos:grips,batEuler:angles,bonePos:bones,boneCount:b}=d;
+  if(b!==21)throw Error((JA?"1フレームに身体の座標が21個あるログに対応しています。":'이 리포트는 각 프레임에 신체 좌표가 21개인 형식을 지원해.'));
+  if(!Number.isInteger(n)||n<2||n>12000||!finite(dt)||dt<.00001||dt>1)throw Error((JA?"フレーム数と記録間隔を確認してください。":'프레임 수나 시간 간격을 확인해 줘.'));
+  for(let [a,k] of [[balls,n],[grips,n],[angles,n],[bones,n*b]])if(!Array.isArray(a)||a.length!==k||!a.every(vec))throw Error((JA?"ボール、バットまたは身体の座標が欠けているか、フレーム数と一致しません。":'공, 배트 또는 신체 좌표가 비어 있거나 프레임 수와 맞지 않아.'));
+  const info=d.battingInfo||{},diag=info.diagnostics||{},calc=diag.calculation||{},contact=diag.contact||{},last=n-1,dur=last*dt;
+  const hit=info.hit===true&&finite(info.hitTimeSeconds)&&info.hitTimeSeconds>=0&&info.hitTimeSeconds<=dur+1e-6?clamp(info.hitTimeSeconds/dt,0,last):null;
+  const hasLen=finite(calc.batLengthMeters)&&calc.batLengthMeters>0&&calc.batLengthMeters<3,L=hasLen?calc.batLengthMeters:.93;
+  const rad=finite(contact.ballRadiusMeters)&&contact.ballRadiusMeters>0&&contact.ballRadiusMeters<.5?contact.ballRadiusMeters:.057;
+  const qs=angles.map(euler);
+  const sample=(arr,f,step=1,offset=0)=>{let i=floor(f),j=min(i+1,last);return interp(arr[i*step+offset],arr[j*step+offset],f-i)};
+  const pose=(f,k)=>sample(bones,f,b,k);
+  function bat(f){
+    let i=floor(f),q=slerp(qs[i],qs[min(last,i+1)],f-i),grip=sample(grips,f),dir=rotate(q,[0,1,0]);
+    return {grip,dir,tip:add(grip,scale(dir,L)),q}
+  }
+  const hasEvent=hit!==null&&vec(contact.launchBallPosition);
+  function ball(f){
+    if(hasEvent&&abs(f-hit)<1e-7)return contact.launchBallPosition;
+    if(hasEvent&&floor(hit)!==ceil(hit)){
+      if(f>=floor(hit)&&f<hit)return interp(balls[floor(hit)],contact.launchBallPosition,(f-floor(hit))/(hit-floor(hit)));
+      if(f>hit&&f<=ceil(hit))return interp(contact.launchBallPosition,balls[ceil(hit)],(f-hit)/(ceil(hit)-hit));
+    }
+    return sample(balls,f)
+  }
+  let ref=hit??grips.reduce((best,p,i)=>dist(p,balls[i])<dist(grips[best],balls[best])?i:best,0);
+  let anchor=pose(ref,0),baseY=min(...Array.from({length:n},(_,i)=>min(bones[b*i+19][1],bones[b*i+20][1])));
+  const floorY=baseY-.025,origin=[anchor[0],floorY,anchor[2]];
+  let side=sample(grips,ref)[0]-anchor[0]>=0?1:-1;
+  let bodyH=clamp(pose(0,4)[1]-floorY,.8,3), bodyCenter=add(origin,[side*bodyH*.217,bodyH*.624,0]);
+  let bounds=[0,1,2].map(k=>{const vals=balls.map(v=>v[k]);vals.push(origin[k],bodyCenter[k]);return [min(...vals),max(...vals)]});
+  const flightCenter=bounds.map(v=>(v[0]+v[1])/2);
+  const motion=diag.geometry?.contactMotion?.pointVelocityMps??diag.rawDirectionInputs?.pointVelocityMps;
+  const attack=vec(motion)&&mag(motion)>.001?atan2(motion[1],hypot(motion[0],motion[2]))/deg:null;
+  let batSeries=[],steps=n<450?6:1;
+  for(let k=0;k<=last*steps;k++){let f=k/steps;batSeries.push({f,...bat(f)})}
+  const az=(f,j,k)=>{let u=sub(pose(f,j),pose(f,k));return atan2(u[0],u[2])/deg};
+  const turn=(f,j,k)=>{const x=az(f,j,k)-az(0,j,k);return (x+540)%360-180};
+  const change=(f,j)=>scale(sub(pose(f,j),pose(0,j)),100);
+  const measures=f=>[change(f,4)[1],change(f,0)[1],turn(f,6,10),turn(f,13,16)];
+  const hitFrame=hit==null?null:bat(hit);
+  const gap=hitFrame?dist(ball(hit),nearest(ball(hit),hitFrame.grip,hitFrame.tip)):null;
+  let checks=[],line=diag.batTipLines;
+  if(line&&Array.isArray(line.short)&&Array.isArray(line.long)&&n<1000){
+    let samples=[...line.long.slice(0,50),...line.short.slice(0,50)].filter(vec);
+    const curve=batSeries.filter(p=>hit==null||p.f<=hit+1);
+    for(let p of samples){
+      let e=Infinity;
+      for(let i=1;i<curve.length;i++)e=min(e,dist(p,nearest(p,curve[i-1].tip,curve[i].tip)));
+      if(finite(e))checks.push(e)
+    }
+  }
+  const meanError=checks.length?checks.reduce((s,v)=>s+v)/checks.length:null;
+  return {n,b,dt,dur,last,info,diag,calc,contact,balls,hit,L,hasLen,rad,pose,bat,ball,hasEvent,bodyCenter,bodyH,flightCenter,origin,floorY,side,attack,batSeries,measures,gap,checks,meanError,ref};
+}
+
+function surface(el){
+  const ratio=min(2.5,window.devicePixelRatio||1),w=el.clientWidth,h=el.clientHeight;
+  if(el.width!==round(w*ratio)||el.height!==round(h*ratio)){el.width=round(w*ratio);el.height=round(h*ratio)}
+  let c=el.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
+  c.lineJoin='round';c.lineCap='round';return {c,w,h}
+}
+const pale='#dbe8f4',mint='#62ebc9',amber='#ffac6c',muted='#91a5b9';
+function line(c,points,col,width,dash=[]){
+  if(points.length<2)return;
+  c.beginPath();c.moveTo(...points[0].slice(0,2));for(let j=1;j<points.length;j++)c.lineTo(points[j][0],points[j][1]);
+  c.setLineDash(dash);c.lineWidth=width;c.strokeStyle=col;c.stroke();c.setLineDash([])
+}
+function disk(c,x,y,r,col,stroke,width=1){
+  c.beginPath();c.arc(x,y,r,0,2*PI);if(col){c.fillStyle=col;c.fill()}if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
+}
+function type(c,x,y,str,color,size=12,align='left',weight=500){
+  c.font=weight+' '+size+'px "Segoe UI","Malgun Gothic",sans-serif';c.textAlign=align;c.fillStyle=color;c.textBaseline='middle';c.fillText(str,x,y)
+}
+const lilac='#c6a0ff';
+function draw3D(){
+ const {c,w,h}=surface($('view'));if(!w||!h)return;
+ if(!pair){renderSwing(D,frame,c,w,h);return}
+ const split=pair.layout==='split',stack=split&&w<615&&h>w*.82;
+ const margin=split?min(56,h*.16):0;
+ const width=split&&!stack?w/2:w,height=stack?(h-2*margin)/2:h-margin*2;
+ let rigs=pair.logs,offsets=[[0,0,0],sub(rigs[0].pose(0,0),rigs[1].pose(0,0))];
+ offsets[1][1]=0;if(pair.coord==='world')offsets[1]=[0,0,0];
+ const view=pairFit(width,height,rigs,offsets,split);
+ const times=framesAt(frame);
+ for(let i=0;i<2;i++){
+   const left=split&&!stack?i*width:0,top=margin+(stack?i*height:0);
+   c.save();c.translate(left,top);c.beginPath();c.rect(0,0,width,height);c.clip();
+   renderSwing(rigs[i],times[i],c,width,height,{view,i,offset:offsets[i],over:!split});c.restore()
+ }
+ if(split){
+   const mid=h/2;
+   line(c,stack?[[0,mid],[w,mid]]:[[w/2,margin],[w/2,h-margin]],'#89adca45',1)
+ }
+ for(let i=0;i<2;i++){
+   let x=stack||!i?14:split?w/2+14:w-115;
+   let y=stack?margin+18+i*height:split?margin+19:72;
+   if(!split&&w<530)y=58;
+   const tone=i?lilac:mint;
+   c.beginPath();c.roundRect(x,y-13,100,26,7);c.fillStyle='#0a111ce6';c.fill();
+   c.fillStyle=i?'#3b2856':'#18413f';c.beginPath();c.roundRect(x+3,y-10,21,20,5);c.fill();
+   type(c,x+13,y,i?'B':'A',tone,13,'center',700);
+   type(c,x+62,y,fmt(times[i]*rigs[i].dt,3)+' s',tone,13,'center',600)
+ }
+}
+function pairFit(w,h,rigs,offsets,split){
+ let key=[w,h,yaw,pitch,cam,pair.coord,split].join(',');
+ if(pair.fit?.key===key)return pair.fit;
+ let lowX=Infinity,highX=-Infinity,lowY=Infinity,highY=-Infinity;
+ let center=D.bodyCenter;
+ const right=[cos(yaw),0,sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)];
+ for(let i=0;i<2;i++){
+   let s=rigs[i],delta=sub(offsets[i],center);
+   function include(p,r){
+    const v=add(p,delta),x=dot(v,right),y=-dot(v,up);
+    lowX=min(lowX,x-r);highX=max(highX,x+r);lowY=min(lowY,y-r);highY=max(highY,y+r)
+   }
+   for(let p of s.batSeries){include(p.tip,.066);include(p.grip,.08)}
+   for(let j=0;j<s.n;j++)for(let m of [0,4,7,8,11,12,14,15,17,18,19,20])include(s.pose(j,m),s.bodyH*(m===4?.108:.038));
+   if(cam==='flight')for(let p of s.balls)include(p,.1);
+ }
+ let padTop=split?min(34,h*.14):min(56,h*.15),padBot=split?min(15,h*.07):min(52,h*.15);
+ let k=max(.001,min((w-30)/max(highX-lowX,.1),(h-padTop-padBot)/max(highY-lowY,.1)));
+ const cx=w/2-(highX+lowX)*k/2,cy=(h+padTop-padBot)/2-(highY+lowY)*k/2;
+ pair.fit={key,center,cx,cy,k};return pair.fit
+}
+
+function renderSwing(D,frame,c,w,h,opts=null){
+  const second=opts?.i===1,ghost=second&&opts.over,ink=second?lilac:mint;
+  const ballHue=opts?ink:amber,alpha=ghost?.64:1;
+  const violet=(a,b)=>second?b:a;
+  const compact=w<530,flight=cam==='flight',f=frame,A=D.bat(f),center=opts?sub(opts.view.center,opts.offset):flight?D.flightCenter:D.bodyCenter;
+  const right=[cos(yaw),0,sin(yaw)],toward=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)];
+  const xyz=p=>{let v=sub(p,center);return [dot(v,right),-dot(v,up),dot(v,toward)]};
+  const base=D.bodyH/1.75;let k=min((h-(compact?57:76))/(2.57*base),(w-(compact?12:34))/(3.47*base));
+  let cx=w*.5,cy=h*.51;
+  if(opts){({k,cx,cy}=opts.view)}else if(!flight){
+    // Fit the recorded follow-through once per view. The camera stays fixed during playback.
+    let key=[w,h,yaw,pitch].join(',');
+    if(D.fit?.key!==key){
+      let loX=-.1,hiX=.1,loY=-.1,hiY=.1;
+      function include(v,pad){
+        let [x,y]=xyz(v);
+        loX=min(loX,x-pad);hiX=max(hiX,x+pad);loY=min(loY,y-pad);hiY=max(hiY,y+pad)
+      }
+      for(let p of D.batSeries){include(p.tip,.052);include(p.grip,.055)}
+      for(let j=0;j<D.n;j++)for(let m of [0,4,7,8,11,12,14,15,17,18,19,20])include(D.pose(j,m),base*(m===4?.18:.06));
+      D.fit={key,loX,hiX,loY,hiY}
+    }
+    let {loX,hiX,loY,hiY}=D.fit;
+    let top=compact?48:36,bottom=compact?48:42;
+    k=min(k,(w-30)/(hiX-loX),max(1,h-top-bottom)/(hiY-loY));
+    cx=clamp(cx,15-loX*k,w-15-hiX*k);cy=clamp(cy,top-loY*k,h-bottom-hiY*k);
+  }
+  if(flight&&!opts){
+    let list=D.balls.concat([D.origin,D.pose(D.ref,4),D.bat(D.ref).tip]).map(xyz);
+    let [xs,ys]=[0,1].map(j=>list.map(p=>p[j]));
+    k=min((w-75)/max(.5,max(...xs)-min(...xs)),(h-140)/max(.5,max(...ys)-min(...ys)));
+    cx=w*.5-k*(min(...xs)+max(...xs))/2;cy=h*.51-k*(min(...ys)+max(...ys))/2
+  }
+  k*=zoom;
+  const P=p=>{let s=xyz(p);return [cx+s[0]*k,cy+s[1]*k,s[2]*k]};
+  const body=Array.from({length:D.b},(_,i)=>D.pose(f,i)),head=body[4];
+  let origin=opts?sub(pair.logs[0].origin,opts.offset):flight?[center[0],D.floorY,center[2]]:D.origin;
+  function flat(x,z){return P(add(origin,[x,0,z]))}
+  if(pitch>.008&&!ghost){
+    c.save();let g=c.createRadialGradient(w*.48,h*.61,0,w*.48,h*.61,max(w,h)*.74);
+    g.addColorStop(0,'#8abada32');g.addColorStop(.7,'#7aa8c417');g.addColorStop(1,'#7aa8c400');
+    let step=flight?(k<18?5:2):(.25*base*(k<110?2:1)),n=clamp(ceil(max(w,h)/(step*k)),14,66);
+    c.globalAlpha=clamp(pitch*5,0,1);
+    for(let a=-n;a<=n;a++){
+      let v=step*a;
+      let co=a===0?'#88abc13d':g;
+      line(c,[flat(v,-step*n),flat(v,step*n)],co,a%4===0?1.12:.65);
+      line(c,[flat(-step*n,v),flat(step*n,v)],co,a%4===0?1.12:.65)
+    }
+    if(!flight){
+      let circle=(r,t)=>flat(r*base*cos(t),r*base*sin(t));
+      let ring=Array.from({length:129},(_,i)=>circle(1.06,PI*i/64));
+      c.beginPath();for(let p of ring)c.lineTo(p[0],p[1]);c.fillStyle='#578cb00b';c.fill();line(c,ring,'#91b4c646',1);
+      for(let i=0;i<60;i++)line(c,[circle(1.06,i*PI/30),circle(i%5===0?.994:1.03,i*PI/30)],'#99c4d451',i%5===0?1.5:1);
+      if(layer.body){
+        const sh=P([body[0][0],D.floorY,body[0][2]]);
+        c.save();c.translate(sh[0],sh[1]);c.scale(1,max(.06,sin(pitch)));
+        let z=k*.85*base,sg=c.createRadialGradient(0,0,0,0,0,z);sg.addColorStop(0,'#010a1680');sg.addColorStop(1,'#00061000');disk(c,0,0,z,sg);c.restore();
+        for(let foot of [15,18])line(c,[body[foot],body[foot===15?19:20]].map(p=>P([p[0],D.floorY,p[2]])),'#030b166b',.1*k*base);
+      }
+    }
+    c.restore()
+  }
+  c.globalAlpha=alpha;
+  let B=D.ball(f),C=P(B);
+  if(layer.travel){
+    let pts=D.balls.map(P);
+    let t=D.hit;
+    if(t==null)line(c,pts,(opts?ink+'9c':'#ffb46e9c'),1.8,[6,6]);
+    else{
+      let bp=P(D.ball(t));
+      let pre=pts.slice(0,ceil(t));pre.push(bp);
+      let post=[bp,...pts.slice(floor(t)+1)];
+      line(c,pre,(opts?ink+'99':'#ffbe8199'),1.8,[6,6]);
+      line(c,post,(opts?ink+'35':'#ffae6935'),7);line(c,post,(opts?ink+'c4':'#ffae69c4'),2);
+      if(abs(f-t)>.8)disk(c,bp[0],bp[1],flight?4:5,'#14212b',ballHue,1.8);
+    }
+    let tail=pts.slice(max(0,ceil(f)-(flight?6:2)),ceil(f));tail.push(C);
+    if(t!=null&&t<f&&t>ceil(f)-1)tail.splice(-1,0,P(D.ball(t)));
+    line(c,tail,(opts?ink+'ee':'#ffc388'),flight?2.5:2);
+  }
+  if(layer.trail&&!flight){
+    const from=max(0,f-.24/D.dt),to=min(D.last,f+.082/D.dt);
+    let seq=D.batSeries.filter(p=>p.f>=from&&p.f<f);seq.push({f,...A});
+    let future=[P(A.tip),...D.batSeries.filter(p=>p.f>f&&p.f<=to).map(p=>P(p.tip))];
+    line(c,future,ink+'76',1.45,[3,6]);
+    let endPts=seq.map(a=>P(a.tip));
+    for(let j=1;j<seq.length;j++){
+      let a=seq[j-1],b=seq[j],s=(b.f-from)/(f-from||1),u=.72;
+      let p=[P(interp(a.grip,a.tip,u)),P(a.tip),P(b.tip),P(interp(b.grip,b.tip,u))];
+      c.beginPath();for(let q of p)c.lineTo(q[0],q[1]);c.closePath();
+      c.fillStyle=violet('rgba(68,232,201,','rgba(174,119,255,')+(.035+.15*s*s)+')';c.fill();
+      if(abs(b.f-round(b.f))<.0001)line(c,[p[2],p[3]],violet('rgba(115,248,218,','rgba(215,181,255,')+(.12+s*.38)+')',1.05);
+    }
+    line(c,endPts,ink+'1a',9);line(c,endPts,ink+'36',5);
+    for(let j=1;j<endPts.length;j++){
+      let s=j/(endPts.length-1);line(c,[endPts[j-1],endPts[j]],violet('rgba(107,255,219,','rgba(216,189,255,')+(.28+.72*s)+')',2.3);
+      if(abs(seq[j].f-round(seq[j].f))<.0001)disk(c,endPts[j][0],endPts[j][1],2.55,violet('#9dffdf','#e1c6ff'))
+    }
+  }
+  const parts=[];
+  let porcelain=['#7c96ad','#ebf5ff','#b8ccdf','#627b95'],light=['#a0b7c9','#fcfdff','#d7e7f0','#7993aa'],blue=['#415f7e','#9bb7d4','#7691aa','#374f68'],dark=['#162c40','#52728b','#324d64','#152839'],batMint=['#177e73','#d3ffeb','#66f5ca','#138476'];
+  if(opts){
+    if(second){
+      porcelain=['#76509c','#efe2ff','#c4a0fa','#734c9c'];light=['#9967ce','#ffefff','#d9bdff','#8454ab'];
+      blue=['#45335d','#c399ed','#8863b1','#382849'];dark=['#221834','#80519e','#573774','#201938'];
+      batMint=['#9f50ec','#fff4ff','#cc91ff','#8741c3']
+    }else{
+      porcelain=['#559d97','#d7fff6','#82d5c4','#45847d'];light=['#68ada6','#effffb','#acf1e5','#549a95'];
+      blue=['#264f52','#96d7cf','#529b93','#1f494d'];dark=['#1d373a','#6da8a5','#265755','#142c31']
+    }
+  }
+  function tube(a,b,r,R,pal,depth=0){
+    let [x,y,z]=P(a),[X,Y,Z]=P(b),l=hypot(X-x,Y-y),s=max(.45,r*k),e=max(.45,R*k);
+    parts.push([(z+Z)*.5+depth,()=>{
+      c.save();c.translate(x,y);c.rotate(atan2(Y-y,X-x));
+      let t=max(s,e),g=c.createLinearGradient(0,-t,0,t);
+      [0,.28,.62,1].forEach((q,i)=>g.addColorStop(q,pal[i]));
+      c.beginPath();c.moveTo(0,-s);c.lineTo(l,-e);c.arc(l,0,e,-PI/2,PI/2);c.lineTo(0,s);c.arc(0,0,s,PI/2,PI*1.5);c.closePath();
+      c.fillStyle=g;c.fill();c.restore()
+    }])
+  }
+  function orb(p,r,pal,depth=0){
+    let [x,y,z]=P(p),s=max(.5,k*r);
+    parts.push([z+depth,()=>{let g=c.createRadialGradient(x-s*.32,y-s*.38,0,x,y,s);
+      g.addColorStop(0,pal[1]);g.addColorStop(.56,pal[2]);g.addColorStop(1,pal[3]);disk(c,x,y,s,g)
+    }])
+  }
+  if(layer.body){
+    let N=body;
+    const bone=(i,j,r,r2,pal)=>tube(N[i],N[j],r*base,r2*base,pal);
+    bone(0,1,.091,.081,dark);bone(1,2,.076,.08,blue);bone(2,3,.079,.048,blue);
+    bone(13,16,.069,.069,blue);bone(5,9,.066,.066,porcelain);
+    bone(3,4,.039,.044,dark);
+    const hdir=unit(sub(head,N[3]));tube(add(head,scale(hdir,.005*base)),add(head,scale(hdir,.077*base)),.092*base,.102*base,light);
+    for(let [shoulder,upper,elbow,wrist,hip,knee,foot,toe] of [[5,6,7,8,13,14,15,19],[9,10,11,12,16,17,18,20]]){
+      bone(shoulder,upper,.047,.05,light);
+      bone(upper,elbow,.046,.033,porcelain);bone(elbow,wrist,.039,.024,light);
+      bone(hip,knee,.068,.043,porcelain);bone(knee,foot,.048,.029,light);bone(foot,toe,.038,.049,blue);
+      for(let [i,r] of [[upper,.056],[elbow,.043],[wrist,.04],[knee,.054],[foot,.04],[hip,.056]])orb(N[i],r*base,blue,.024*k);
+      orb(N[wrist],.036*base,light,.05*k)
+    }
+  }
+  const along=t=>interp(A.grip,A.tip,t);
+  tube(along(-.055),along(.37),.019,.018,dark,.002*k);
+  tube(along(-.059),along(-.053),.031,.031,batMint,.004*k);
+  tube(along(.3),along(.63),.018,.035,batMint,.004*k);
+  tube(along(.63),along(.982),.035,.039,batMint,.004*k);orb(A.tip,.024,batMint,.004*k);
+  for(let t of [.55,.59])tube(along(t),along(t+.004),.032,.032,blue,.03*k);
+  parts.sort((a,b)=>a[0]-b[0]);for(let [,draw] of parts)draw();
+  const event=D.hit!==null&&abs(f-D.hit)<.005;
+  let [bx,by]=C,r=max(flight?4.4:3.6,D.rad*k);
+  if(bx>=-r&&bx<=w+r&&by>=-r&&by<=h+r){
+    c.save();c.shadowColor=(opts?ink+'b0':'#ffa856b0');c.shadowBlur=14;
+    let g=c.createRadialGradient(bx-r*.28,by-r*.32,0,bx,by,r);
+    g.addColorStop(0,'white');g.addColorStop(.65,'#fff0dc');g.addColorStop(1,'#ffae6e');disk(c,bx,by,r,g,ballHue,opts?2:1);c.shadowBlur=0;
+    if(r>=6.5){c.translate(bx,by);c.rotate(-.48);
+      for(let j of [-1,1]){c.beginPath();c.moveTo(j*r*.57,-r*.8);c.quadraticCurveTo(j*r*.07,0,j*r*.57,r*.8);c.strokeStyle='#bc5036';c.lineWidth=max(.8,.135*r);c.stroke()}
+    }c.restore();
+    if(event&&opts){disk(c,bx,by,r+(second?6:3),null,ink,1.35)}
+    if(event&&!opts){
+      disk(c,bx,by,r+5,null,'#ffd197a8',1.35);
+      let dir=bx<P(head)[0]?-1:1;if(!compact&&bx+140>w)dir=-1;if(!compact&&bx<140)dir=1;
+      let lx=clamp(bx+dir*(r+24),15,w-15),ly=by-(compact?62:64);if(ly<74)ly=by+47;
+      const txt=(JA?"打撃  ":'임팩트  ')+(D.hit*D.dt).toFixed(3)+' s';
+      let tx=clamp(lx+dir*47,62,w-62);
+      line(c,[[bx+dir*(r+6)*.65,by+Math.sign(ly-by)*(r+6)*.8],[lx,ly],[tx,ly]],'#ffbd84d5',1.2);
+      c.fillStyle='#28211eef';c.beginPath();c.roundRect(tx-55,ly-14,110,28,6);c.fill();c.strokeStyle='#ffb57288';c.lineWidth=1;c.stroke();
+      type(c,tx,ly+.4,txt,'#ffc18f',12,'center',600)
+    }
+  }
+  if(!flight&&w>385&&!opts){
+    let o=[w-(compact?39:53),h-(compact?39:48)],sz=compact?19:24;
+    for(let [j,co,s] of [[0,'#e79a92','X'],[1,'#92d4b1','Y'],[2,'#86b7ec','Z']]){
+      let dx=right[j],dy=-up[j];if(hypot(dx,dy)<.24)continue;
+      line(c,[o,[o[0]+dx*sz,o[1]+dy*sz]],co,1.65);
+      type(c,o[0]+dx*(sz+9),o[1]+dy*(sz+9),s,co,12,'center',600)
+    }disk(c,...o,2.4,'#bcd1e4')
+  }
+}
+
+
+let pair=null,slotMode='open',fileRequest=0,lo=0,hi=0,jumpFrame=null;
+function windowOf(logs,sync){
+ const [a,b]=logs,canHit=logs.every(v=>v.hit!==null);
+ let shift=sync==='hit'&&canHit?b.hit*b.dt-a.hit*a.dt:0;
+ let left=max(0,-shift),right=min(a.dur,b.dur-shift);
+ let usable=canHit&&right-left>1e-7;
+ if(!usable||sync!=='hit')return {lo:0,hi:min(a.dur,b.dur)/a.dt,shift:0,sync:'start',usable};
+ return {lo:clamp(left/a.dt,0,a.last),hi:clamp(right/a.dt,0,a.last),shift,sync:'hit',usable}
+}
+function framesAt(f){
+ let [a,b]=pair.logs;
+ return [clamp(f,0,a.last),clamp((f*a.dt+pair.shift)/b.dt,0,b.last)]
+}
+function timeAt(f){return (f-(pair.sync==='hit'?D.hit:0))*D.dt}
+function displayTime(f){const v=timeAt(f);return fmt(abs(v)<.0005?0:v,3,pair.sync==='hit')+' s'}
+function updateLimits(){
+ const paired=!!pair;
+ lo=paired?pair.lo:0;hi=paired?pair.hi:D.last;
+ const seekBar=$('seek');seekBar.min=lo;seekBar.max=hi;
+ const valid=f=>f!==null&&f>=lo-1e-6&&f<=hi+1e-6;
+ let useB=false;
+ jumpFrame=valid(D.hit)?D.hit:null;
+ if(paired&&jumpFrame===null&&pair.logs[1].hit!==null){
+   const b=pair.logs[1],bf=(b.hit*b.dt-pair.shift)/D.dt;
+   if(valid(bf)){jumpFrame=bf;useB=true}
+ }
+ const hasHit=jumpFrame!==null;
+ $('toHit').disabled=!hasHit;$('marker').hidden=!hasHit;
+ $('marker').style.left=(hasHit?clamp((jumpFrame-lo)/(hi-lo)*100,0,100):0)+'%';
+ let hitText=paired&&pair.sync==='start'&&hasHit?(useB?(JA?"Bの打撃":'B 타격'):(JA?"Aの打撃":'A 타격')):(JA?"インパクト":'임팩트');
+ put('hitLabel',hitText);$('marker').firstElementChild.textContent=hitText;
+ put('total',paired?(pair.sync==='hit'?(JA?"打撃基準":'임팩트 기준'):(JA?"開始基準":'시작 기준')):'/ '+fmt(D.dur,3)+' s');
+}
+function showSingle(log,at){
+ pair=null;newData(log,null,false,true,at)
+}
+function newPair(a,b,layout='split',sync='hit',coord='hip',at=null,keep=false){
+ pause();
+ const p=windowOf([a,b],sync);D=a;
+ document.body.classList.remove('empty');pair={logs:[a,b],layout,coord,...p};document.body.classList.add('paired');
+ put('heading',(JA?"スイング比較":'스윙 비교'));put('fileA',a.name);put('fileB',b.name);
+ $('changeA').title=(JA?"Aを変更 · ":'A 파일 교체 · ')+a.name;$('changeB').title=(JA?"Bを変更 · ":'B 파일 교체 · ')+b.name;
+ $('sync').value=p.sync;$('sync').querySelector('[value="hit"]').disabled=!p.usable;
+ $('origin').value=coord;
+ updateLimits();frame=clamp(at??(p.sync==='hit'?a.hit:0),lo,hi);initial=at===null;
+ put('warning',p.usable?(JA?"両方に記録がある範囲を再生します。各ログの時刻は画面内に表示されます。":'두 기록이 겹치는 시간만 재생해요. 각 파일의 시각은 화면에 표시돼요.'):(JA?"共通の打撃時刻がないため、記録開始時点で揃えました。":'공통 임팩트가 없어 두 기록의 시작 시점을 맞췄어요.'));
+ setLayout(layout,false);if(!keep)setCam('free',false);
+ describe();pairHelp();showTab(keep?tab:2);
+}
+function setLayout(mode,draw=true){
+ pair.layout=mode;
+ document.body.classList.toggle('bisect',mode==='split');
+ pressed($('split'),mode==='split');pressed($('over'),mode==='over');
+ if(draw)draw3D()
+}
+function pairHelp(){
+ let first=$('notes').firstChild;
+ const [a,b]=pair.logs;
+ const items=[
+  [(JA?"比較の仕方":'비교하는 방법'),(JA?"ファイル名を押すとそのスイングを変更できます。中央のボタンでAとBを入れ替え、「比較終了」でAだけを残せます。最初から2つ選ぶこともできます。":'파일 이름을 누르면 해당 스윙만 교체할 수 있어요. 가운데 버튼은 A와 B를 바꾸고, 비교 종료를 누르면 A만 남아요. 로그 열기에서 두 파일을 한 번에 선택할 수도 있어요.')],
+  [(JA?"時間の合わせ方":'시간 맞추기'),(JA?"インパクト基準では両ログのhitTimeSecondsが0秒になります。判定時刻がない場合は記録開始で揃えます。フレーム数や間隔にかかわらず、両方に記録がある範囲を実時間で再生します。コマ送りはAの間隔です。":'임팩트 기준은 두 기록의 hitTimeSeconds를 0초에 맞춰요. 한쪽에 판정 시각이 없으면 시작 기준으로 전환해요. 프레임 수와 간격이 달라도 실제 초 단위로 맞추고, 두 기록이 겹치는 구간에서만 재생해요. 한 프레임 이동은 A의 기록 간격을 따라가요.')],
+  [(JA?"位置の合わせ方":'위치 맞추기'),(JA?"初期腰位置を選ぶと、Bを水平方向に動かし、最初の腰の位置をAに揃えます。高さ、回転、体の大きさは変えません。元の座標では両方の記録位置を維持します。表示の変更は計測値に影響しません。":'시작 골반은 두 스윙의 첫 골반 위치가 일치하도록 B를 수평으로만 옮겨요. 높이, 회전, 몸의 크기는 유지해요. 원본 좌표는 두 파일의 위치를 그대로 보여줘요. 그림의 정렬은 측정값에 영향을 주지 않아요.')],
+  [(JA?"差の見方":'차이 읽기'),(JA?"ミントはA、紫はBです。表の最後の列はBからAを引いた差です。値がない場合は「—」になります。姿勢は各ログの最初の姿勢からの変化で、バットの傾きは水平面に対する角度です。":'민트색은 A, 보라색은 B예요. 표의 마지막 열은 B에서 A를 뺀 값이고, 빈 값은 —로 표시해요. 자세 변화는 각 스윙의 첫 자세를 기준으로 해요. 배트 기울기는 배트 축이 수평과 이루는 각도예요.')],
+  [(JA?"現在のログ":'현재 로그'),pair.logs.map((s,i)=>(i?'B':'A')+' · '+s.name+' · '+s.n+(JA?"フレーム、 ":'프레임, ')+fmt(1/s.dt)+' fps, '+fmt(s.dur,3)+(JA?"秒、 ":'초, ')+(s.hit===null?(JA?"打撃時刻なし":'타격 시각 없음'):(JA?"打撃 ":'타격 ')+fmt(s.hit*s.dt,3)+(JA?"秒":'초'))).join(' / ')],
+  [(JA?"以下の詳細はAの記録です":'아래 세부 정보는 A 기준'),(JA?"Bにも同じ計算を用います。":'B에도 같은 계산 과정을 적용해요.')]
+ ];
+ for(let [title,desc] of items){let h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=desc;$('notes').insertBefore(h,first);$('notes').insertBefore(p,first)}
+}
+const angleOf=(s,f)=>Math.asin(clamp(s.bat(f).dir[1],-1,1))/deg;
+const horizontal=(s,f,j)=>{let v=sub(s.pose(f,j),s.pose(0,j));return hypot(v[0],v[2])*100};
+const fields={
+ tip:['m',2,(s,f)=>s.bat(f).tip[1]],
+ angle:['°',1,angleOf],
+ head:['cm',1,(s,f)=>(s.pose(f,4)[1]-s.pose(0,4)[1])*100],
+ hips:['cm',1,(s,f)=>(s.pose(f,0)[1]-s.pose(0,0)[1])*100],
+ shoulders:['°',1,(s,f)=>s.measures(f)[2]],
+ turn:['°',1,(s,f)=>s.measures(f)[3]]
+};
+function pairRows(n){
+ let labels=n?[[(JA?"頭の高さ":'머리 높이'),'cm'],[(JA?"腰の高さ":'골반 높이'),'cm'],[(JA?"肩の回転":'어깨선 회전'),'°'],[(JA?"腰の回転":'골반선 회전'),'°'],[(JA?"頭の水平移動":'머리 수평 이동'),'cm'],[(JA?"腰の水平移動":'골반 수평 이동'),'cm'],[(JA?"バットの傾き":'배트 기울기'),'°']]:
+ [[(JA?"打球速度":'타구 속도'),'km/h'],[(JA?"スイング速度":'배트 속도'),'km/h'],[(JA?"打出角":'발사각'),'°'],[(JA?"水平角":'수평각'),'°'],[(JA?"球速":'투구 속도'),'km/h'],[(JA?"打点の移動角":'타점 이동각'),'°'],[(JA?"打撃時刻":'타격 시각'),'s',3]];
+ function row(a,b,c,d){return '<div><span>'+a+'</span><b>'+b+'</b><b>'+c+'</b><span>'+d+'</span></div>'}
+ $('matrix').innerHTML=row(n?(JA?"初期姿勢比¹":'첫 자세 대비¹'):(JA?"計測値":'측정값'),'A','B','B − A')+labels.map(([label,unit])=>row(label+'<small>'+unit+'</small>','','','')).join('');
+ pair.cells=Array.from($('matrix').children).slice(1).map(v=>v.children);
+ pair.labels=labels;
+ if(!n)updateRows();
+}
+function results(s){
+ const ball=s.info.ball||{};
+ return [ball.exitSpeedKmh,s.info.power?.baseBatSpeedKmh,ball.launchAngleDeg,ball.horizontalAngleDeg,s.calc.inputBallSpeedKmh,s.attack,s.hit===null?null:s.hit*s.dt]
+}
+function delta(a,b,n){return finite(a)&&finite(b)?fmt(abs(b-a)<.5*10**-n?0:b-a,n,true):'—'}
+function updateRows(){
+ let fs=framesAt(frame);
+ let [A,B]=pair.logs.map((s,i)=>tab?[...s.measures(fs[i]),horizontal(s,fs[i],4),horizontal(s,fs[i],0),angleOf(s,fs[i])]:results(s));
+ pair.cells.forEach((cells,j)=>{
+   let n=pair.labels[j][2]||1;
+   let sign=tab?j<4||j===6:j===3||j===5;
+   let data=[fmt(A[j],n,sign),fmt(B[j],n,sign),delta(A[j],B[j],n)];
+   data.forEach((v,i)=>{if(cells[i+1].textContent!==v)cells[i+1].textContent=v})
+ })
+}
+function pairTab(n){
+ pairRows(n);
+ $('measure').value=n?'head':'tip';
+ let note=n?(JA?"¹ 各ログの初期姿勢からの変化です。バットの傾きは現在の角度です。":'¹ 각 기록의 첫 자세 대비 변화예요. 배트 기울기는 현재 각도예요.'):(JA?"B − Aは両ログの差です。打撃時刻はそれぞれの記録開始からの経過時間です。":'B − A는 두 기록의 차이예요. 타격 시각은 각 기록의 시작부터 잰 시간이에요.');
+ if(!pair.usable)note=(JA?"インパクトで揃えられないため、記録開始で揃えました。 ":'임팩트 기준으로 맞출 수 없어 기록 시작을 맞췄어요. ')+(n?(JA?"¹ バットの傾きは現在の角度です。":'¹ 배트 기울기는 현재 각도예요.'):(JA?"— は記録がない項目です。":'—는 없는 값이에요.'));
+ put('compareNote',note);
+ makePlot();refresh()
+}
+function makePlot(){
+ const [unit,digits,get]=fields[$('measure').value],steps=clamp(ceil((hi-lo)*D.dt/min(...pair.logs.map(s=>s.dt))*5),120,1800);
+ let data=[[],[]],mn=Infinity,mx=-Infinity;
+ for(let j=0;j<=steps;j++){
+   let f=mix(lo,hi,j/steps),fs=framesAt(f);
+   pair.logs.forEach((s,i)=>{let v=get(s,fs[i]);data[i].push(v);mn=min(mn,v);mx=max(mx,v)})
+ }
+ let spread=max(.001,mx-mn),pad=max(spread*.09,10**-digits);
+ pair.plot={data,mn:mn-pad,mx:mx+pad,get,digits,unit};put('unit',unit+' · '+(pair.sync==='hit'?(JA?"打撃基準":'임팩트 기준'):(JA?"開始基準":'시작 기준')))
+}
+function drawDual(){
+ const {c,w,h}=surface($('dual'));if(!w||!h)return;
+ const {data,mn,mx,get,digits,unit}=pair.plot,fs=framesAt(frame);
+ const x0=41,x1=w-20,y0=12,y1=h-24,xx=u=>mix(x0,x1,u),yy=v=>mix(y1,y0,(v-mn)/(mx-mn));
+ const values=pair.logs.map((s,i)=>get(s,fs[i]));
+ put('liveA','A  '+fmt(values[0],digits));put('liveB','B  '+fmt(values[1],digits));put('liveDelta',(JA?"差 ":'차이 ')+delta(values[0],values[1],digits));
+ for(let i=0;i<=2;i++){
+   let t=i*.5,v=mix(mn,mx,t),y=yy(v);line(c,[[x0,y],[x1,y]],'#354353',1,[3,4]);type(c,x0-7,y,fmt(v,mx-mn>=10?0:digits),muted,12,'right')
+ }
+ const t0=timeAt(lo),t1=timeAt(hi),span=t1-t0;
+ const rough=span/max(2,floor((x1-x0)/54)),base=10**floor(Math.log10(rough));
+ const step=[1,2,2.5,5,10].map(v=>base*v).find(v=>v>=rough)??base*10;
+ const digitsT=clamp(ceil(-Math.log10(step)-1e-8)+(abs(step/base-2.5)<1e-6?1:0),0,5);
+ for(let m=ceil(t0/step-1e-8);m<=floor(t1/step+1e-8);m++){
+   let t=m*step,zero=m===0&&pair.sync==='hit';
+   type(c,xx((t-t0)/span),h-9,(m===0?'0':fmt(t,digitsT))+'s',zero?amber:muted,12,'center')
+ }
+ let fx=f=>xx((f-lo)/(hi-lo));
+ for(let i=0;i<2;i++){
+   let s=pair.logs[i];if(s.hit===null)continue;
+   let f=(s.hit*s.dt-(i?pair.shift:0))/D.dt;
+   if(f<lo-.001||f>hi+.001||i&&pair.sync==='hit')continue;
+   line(c,[[fx(f),y0-4],[fx(f),y1]],pair.sync==='hit'?amber:i?lilac:mint,1.3,[4,4])
+ }
+ data.forEach((vs,i)=>line(c,vs.map((v,j)=>[xx(j/(vs.length-1)),yy(v)]),i?lilac:mint,i?2.25:2,i?[5,4]:[]));
+ let p=fx(frame);line(c,[[p,y0-2],[p,y1]],'#dceaff9f',1.2);
+ values.forEach((v,i)=>disk(c,p,yy(v),i?3.3:5.3,i?lilac:mint,'#162532',1.25))
+}
+function displayPair(){
+ if(tab)updateRows();draw3D();drawDual()
+}
+function selectLog(mode){
+ slotMode=mode;$('file').multiple=mode==='open';$('file').click()
+}
+function bindPair(){
+ $('compare').onclick=()=>{if(D.demo){newPair(D,sampleSwing(D.name.endsWith('B')?0:1),'over');return}selectLog('B')};
+ $('changeA').onclick=()=>selectLog('A');$('changeB').onclick=()=>selectLog('B');
+ $('leave').onclick=()=>{fileRequest++;showSingle(D,frame)};
+ $('swap').onclick=()=>{fileRequest++;let p=pair;newPair(p.logs[1],D,p.layout,p.sync,p.coord,framesAt(frame)[1],true)};
+ $('over').onclick=()=>setLayout('over');$('split').onclick=()=>setLayout('split');
+ $('sync').onchange=()=>{let p=pair;newPair(D,p.logs[1],p.layout,$('sync').value,p.coord,null,true)};
+ $('origin').onchange=()=>{pair.coord=$('origin').value;draw3D()};
+ $('measure').onchange=()=>{makePlot();drawDual()};
+ function move(e){const rect=$('dual').getBoundingClientRect();seek(mix(lo,hi,(e.clientX-rect.left-41)/max(1,rect.width-61)))}
+ $('dual').onpointerdown=e=>{$('dual').setPointerCapture(e.pointerId);move(e)};
+ $('dual').onpointermove=e=>{if($('dual').hasPointerCapture(e.pointerId))move(e)}
+}
+async function loadLogs(files,target){
+ const req=++fileRequest;
+ if(!files.length)return;
+ if(files.length>2){error((JA?"同時に開けるスイングは2つまでです。":'스윙은 한 번에 최대 두 개까지 열 수 있어요.'));return}
+ try{
+   const entries=await Promise.all(files.map(async file=>{
+     if(file.size>25000000)throw Error((JA?"1ファイルあたり25 MB以内で選んでください。":'각 파일의 크기는 25 MB 이하여야 해요.'));
+     let obj=JSON.parse((await file.text()).replace(/^\uFEFF/,'').trim());
+     return Object.assign(parse(obj),{name:file.name,original:false})
+   }));
+   if(req!==fileRequest)return;
+   $('message').hidden=true;
+   if(entries.length===2)newPair(...entries);
+   else if(target==='open'||D?.demo)showSingle(entries[0]);
+   else{
+    let first=target==='A'?entries[0]:D,second=target==='A'?pair.logs[1]:entries[0];
+    newPair(first,second,pair?.layout??'split',pair?.usable?pair.sync:'hit',pair?.coord??'hip',null,!!pair)
+   }
+ }catch(e){if(req===fileRequest)error(e instanceof SyntaxError?(JA?"JSONを読み込めません。元のTXTまたはJSONをご確認ください。":'JSON을 읽지 못했어요. 원본 TXT 또는 JSON 파일을 확인해 주세요.'):e.message)}
+}
+
+const $=id=>document.getElementById(id);
+const icons={
+compare:'<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>',
+swap:'<path d="M3 8h17l-4-4M21 16H4l4 4"/>',
+folder:'<path d="M3 19V5h7l2 3h9v3M3 19h16l3-8H6z"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/>',
+reset:'<path d="M3 11a9 9 0 1 1 2.7 7.5M3 4v7h7"/>',
+expand:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+shrink:'<path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+prev:'<path d="M5 5v14"/><path d="M18 6v12L9 12z" fill="currentColor"/>',
+next:'<path d="M19 5v14"/><path d="M6 6v12l9-6z" fill="currentColor"/>',
+loop:'<path d="M4 11V9a3 3 0 0 1 3-3h13l-3-3M20 6l-3 3M20 13v2a3 3 0 0 1-3 3H4l3 3M4 18l3-3"/>',
+target:'<circle cx="12" cy="12" r="7.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="2"/>',
+down:'<path d="m6 9 6 6 6-6"/>',
+insight:'<path d="M3 17l5.5-6 4 3 8-9M15 5h5.5v6"/>',
+mouse:'<rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/>',
+close:'<path d="M5 5l14 14M5 19 19 5"/>'
+};
+function icon(el,k,label){
+ let sz=k==='down'?14:['play','pause'].includes(k)?21:18;
+ el.innerHTML='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+ if(label)el.title=label;if(el.title)el.setAttribute('aria-label',el.title);
+}
+document.querySelectorAll('[data-ic]').forEach(el=>icon(el,el.dataset.ic));
+const fmt=(v,n=1,sign=false)=>finite(v)?(sign&&v>0?'+':'')+v.toFixed(n):'—';
+const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
+const put=(id,s)=>{let n=$(id);if(n.textContent!==s)n.textContent=s};
+const layer={body:true,trail:true,travel:true},views={free:[132,16],catcher:[180,0],pitcher:[0,0],side:[90,0],top:[180,90],flight:[90,7]};
+let D,frame=0,cam='free',yaw,pitch,zoom=1,loop=true,playing=false,prevTime=0,raf=0,tab=0,initial=true,series=[],minY,maxY;
+const signed=(v,unit='°')=>finite(v)?fmt(v,1,true)+unit:'—';
+function newData(d,name,original=false,prepared=false,at=null){
+  let parsed=prepared?d:Object.assign(parse(d),{name,original});pause();D=parsed;pair=null;
+  name=D.name;original=D.original;document.body.classList.remove('paired','bisect');put('heading',(JA?"スイング再生":'스윙 리플레이'));
+  frame=at??D.hit??D.ref;initial=at==null;
+  document.body.classList.remove('empty');put('filename',name);
+  put('stats',D.n+(JA?"フレーム · ":'프레임 · ')+fmt(1/D.dt,abs(1/D.dt-round(1/D.dt))<.01?0:1)+' fps · '+fmt(D.dur,2)+(JA?"秒":'초'));
+  updateLimits();
+  put('warning',D.hit==null?(JA?"骨格の接続とバットの向きは推定です。":'골격 연결과 배트 방향은 추정값이에요.'):(D.info.batTypeName==='Sweep'?(JA?"Sweep判定":'Sweep 판정'):(JA?"打撃判定":'타격 판정'))+(JA?"と画面の接触位置は異なる場合があります。":'과 화면의 접촉 위치는 다를 수 있어요.'));
+  Object.keys(layer).forEach(key=>layer[key]=true);syncLayers();
+  describe();setCam('free',false);showTab(2);
+}
+function describe(){
+ const entries=[
+  [lang('피드백 읽는 법','アドバイスの読み方'),lang('피드백은 선택한 150ms 구간을 기준으로 계산해요. 자세 변화 탭은 로그 첫 자세와 비교해요. VR 트래킹, 아바타 관절 추정, 게임의 타격 보정이 반영될 수 있어요. 다음 스윙에서 한 가지씩 바꿔보는 연습용 제안이에요.','アドバイスは選択した150ms、姿勢変化は最初の姿勢を基準とします。VRトラッキング、アバターの推定、ゲームの補正が影響します。練習の参考としてご利用ください。')],
+  [(JA?"記録と時間":'기록과 시간'),D.n+(JA?"フレームにボールの位置、バットの位置と回転、身体の座標が":'개 프레임에 공의 위치, 배트의 위치 및 회전, 신체 좌표 ')+D.b+(JA?"個ずつ記録されています。 ":'개가 담겨 있어요. ')+fmt(D.dt*1000,2)+(JA?" ms間隔で、全体は":' ms 간격으로 첫 프레임부터 마지막까지 ')+fmt(D.dur,3)+(JA?"秒です。ボールと身体の位置は線形補間し、バットの回転はクォータニオンで球面線形補間しています。":'초예요. 공과 신체 위치는 선형 보간하고 배트의 회전은 쿼터니언으로 변환해 구면 선형 보간했어요.')],
+  [(JA?"骨格と視点":'골격과 시점'),(JA?"関節名がないため、点の高さと間隔から0を腰、4を頭、6・10を両肩、13・16を股関節と推定しました。骨格はアバターの座標です。手とバットは別々の記録なので離れて見えることがあります。つま先から地面を推定し、投手は−Z方向と仮定しました。":'관절 이름이 없어 좌표의 높이와 점 사이 거리를 바탕으로 0번은 골반, 4번은 머리, 6·10번은 양쪽 어깨, 13·16번은 양쪽 고관절로 추정했어요. 골격은 아바타 좌표를 보여줘요. 손과 배트는 독립된 기록이라 서로 떨어져 보일 수 있어요. 발끝 높이로 바닥을 추정했고 투수는 −Z 방향에 있다고 가정했어요.')],
+  [(JA?"バット先端の軌跡":'배트 끝 궤적'),(JA?"UnityのZ・X・Yの回転順序を仮定し、バットのローカル+Y方向に":'회전은 Unity 방식의 Z·X·Y 순서를 가정했어요. 배트의 로컬 +Y 방향에 ')+(D.hasLen?(JA?"記録上の長さ ":'기록된 길이 '):(JA?"仮の長さ ":'기본 가정값 '))+fmt(100*D.L,1)+(JA?" cmを適用しました。帯は直近0.24秒、点線は約0.08秒先までの動きです。":' cm를 적용했어요. 민트색 띠는 최근 0.24초의 움직임, 점선은 이후 약 0.08초의 경로예요.')+(D.checks.length?(JA?" ログ内のバット先端の座標":' 로그 속 배트 끝 좌표 ')+D.checks.length+(JA?"点と、判定直後の1フレームまで再現した軌跡との最短距離の平均は":'개에서 판정 직후 한 프레임까지 복원한 궤적까지의 평균 최단거리는 ')+fmt(D.meanError*100)+(JA?" cmです。各座標に時刻がないため、同時刻での位置精度は不明です。":' cm예요. 각 좌표의 시각이 없어 동일 시점의 위치 정확도는 알 수 없어요.'):'')],
+  [(JA?"判定と表示":'판정과 실제 표시'),D.hit==null?(JA?"有効な打撃時刻がないため、インパクトに移動できません。":'유효한 타격 시각이 없어 임팩트 이동이 비활성화돼요.'):(JA?"ゲームに記録された打撃時刻は":'게임이 기록한 타격 시각은 ')+fmt(D.hit*D.dt,4)+(JA?"秒です。 ":'초예요. ')+(D.hasEvent?(JA?"この瞬間は打球の出発座標をボールの中心とし、前後のフレームとつないでいます。 ":'이 순간은 로그의 타구 출발 좌표를 공 중심으로 사용하고 양옆 프레임과 연결했어요. '):'')+(JA?"ボールの中心と推定バット軸の最短距離は":'이때 공 중심과 추정 배트 중심선의 최단거리는 ')+fmt(100*D.gap)+(JA?" cmです。 ":' cm예요. ')+(D.info.batTypeName==='Sweep'?(JA?"この記録にはSweep判定が使われました。 ":'이 기록에는 Sweep 판정이 사용됐어요. '):'')+(JA?"判定座標とフレーム記録には差があり、画面だけで芯に当たったか、空振りだったかは判断できません。":'판정용 좌표와 프레임 기록에는 차이가 있어 화면만으로 정타나 헛스윙을 판별할 수 없어요.')],
+  [(JA?"数値の見方":'숫자 읽는 법'),(JA?"スイング速度はゲームのbaseBatSpeedKmh、打球速度と打出角は最終値です。打点の移動角は判定に使われた打点の速度ベクトルと水平面がなす角度です。肩や腰の回転は、左右の関節を結ぶ線が最初のフレームからXZ平面上で回った角度です。実際の体の回転や重心、視線とは異なる場合があります。":'배트 속도는 게임의 baseBatSpeedKmh, 타구 속도와 발사각은 최종 기록이에요. 타점 이동각은 판정에 사용한 타점 속도 벡터가 수평과 이루는 각도예요. 신체 회전은 첫 프레임에 비해 양쪽 관절을 잇는 선이 XZ 평면에서 얼마나 돌아갔는지 나타내요. 실제 몸의 회전, 무게중심, 시선과는 차이가 날 수 있어요.')],
+  [(JA?"他のスイングを見る":'다른 타격도 확인하려면'),(JA?"TXTかJSONを1つ、または比較用に2つ選びます。今のスイングに別のログを追加するには「スイング比較」を押します。ファイルはブラウザ内でのみ処理します。":'로그 열기에서 TXT 또는 JSON 한 개를 열거나 두 개를 함께 선택해 비교하세요. 지금 보는 스윙을 유지하려면 스윙 비교에서 두 번째 로그를 고르세요. 선택한 파일은 브라우저에서만 처리돼요.')]
+ ];
+ $('notes').replaceChildren();
+ for(let [title,s] of entries){let h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=s;$('notes').append(h,p)}
+}
+function showTab(n){
+  tab=n;pressed($('result'),n===0);pressed($('movement'),n===1);pressed($('coachTab'),n===2);
+  document.body.classList.toggle('coaching',n===2);
+  syncHeader();
+  if(n===2){initCoach();return}
+  if(clip)pause();
+  if(pair){pairTab(n);return}
+  let I=D.info,B=I.ball||{},h=D.hit;
+  const metrics=n?[(JA?"頭の高さ":'머리 높이'),(JA?"腰の高さ":'골반 높이'),(JA?"肩の回転":'어깨선 회전'),(JA?"腰の回転":'골반선 회전')]:[(JA?"打球速度":'타구 속도'),(JA?"スイング速度":'배트 속도'),(JA?"打出角":'발사각'),(JA?"水平角":'수평각')];
+  let units=n?['cm','cm','°','°']:['km/h','km/h','°','°'];
+  let items=[fmt(B.exitSpeedKmh),fmt(I.power?.baseBatSpeedKmh),fmt(B.launchAngleDeg),fmt(B.horizontalAngleDeg,1,true)];
+  $('numbers').innerHTML=metrics.map((m,j)=>'<div class="metric"><span>'+m+'</span><strong id="metric'+j+'">'+(n?'—':items[j])+'</strong><small>'+units[j]+'</small></div>').join('');
+  put('subject',n?(JA?"最初のコマ比 · 推定":'첫 프레임 대비 · 추정'):(D.demo?lang('가상 예시','デモ'):(JA?"ゲームの記録":'게임 기록')));
+  put('status',n?(JA?"現在の姿勢":'현재 자세'):(typeof I.batTypeName==='string'?I.batTypeName.slice(0,20)+' · ':'')+(I.hit===true?(JA?"打撃":'타격'):I.hit===false?(JA?"接触なし":'미접촉'):(JA?"記録":'기록')));
+  let before=finite(D.calc.inputBallSpeedKmh)?D.calc.inputBallSpeedKmh:null;
+  let v1=finite(B.rawLaunchAngleDeg)&&finite(B.launchAngleDeg);
+  let rows=n?[[(JA?"頭の水平移動":'머리 수평 이동'),''],[(JA?"腰の水平移動":'골반 수평 이동'),''],[(JA?"バットの傾き":'배트 기울기'),'']]:
+    [[(JA?"接触直前の球速":'투구 속도 · 충돌 직전'),before==null?'—':fmt(before)+' km/h'],[(JA?"打点の移動角 · 推定":'타점 이동각 · 추정'),signed(D.attack)],[(JA?"補正前の打出角":'보정 전 발사각'),finite(B.rawLaunchAngleDeg)?fmt(B.rawLaunchAngleDeg)+'°':'—']];
+  $('extras').innerHTML=rows.map(([key,val],i)=>'<div><span>'+key+'</span><b id="e'+i+'">'+val+'</b></div>').join('');
+  put('chartname',n?(JA?"頭の高さの変化":'머리 높이 변화'):(JA?"バット先端の高さ · 推定":'배트 끝 높이 · 추정'));
+  series=D.batSeries.map(p=>[p.f,n?(D.pose(p.f,4)[1]-D.pose(0,4)[1])*100:p.tip[1]]);
+  let vals=series.map(v=>v[1]),step=n?5:.5;
+  minY=floor(min(...vals)/step)*step;maxY=ceil(max(...vals)/step)*step;if(maxY<=minY)maxY=minY+step;
+  let words='',tip=D.diag.batTipLines?.short;
+  if(n){
+    if(h!==null){
+      let m=D.measures(h);words=(JA?"インパクトでは開始時より頭が<strong>":'임팩트 때 머리 위치는 시작보다 <strong>')+fmt(abs(m[0]))+' cm '+(m[0]<0?(JA?"低く":'낮고'):(JA?"高く":'높고'))+(JA?"</strong>、腰は水平面で<strong>":'</strong>, 골반선은 수평면에서 <strong>')+fmt(abs(m[3]))+(JA?"°</strong>回転しました。":'°</strong> 회전했어요.')
+    }else words=(JA?"最初のフレームからの高さや回転の変化です。水平移動はXZ平面での直線距離です。":'첫 프레임을 기준으로 높이와 회전 변화를 표시해요. 수평 이동은 XZ 평면에서의 직선거리예요.')
+  }else if(h!==null&&Array.isArray(tip)&&tip.length>=2&&tip.slice(-2).every(vec)){
+    let change=100*(tip.at(-1)[1]-tip.at(-2)[1]);
+    words=(JA?"軌跡の最後の2点の間にバット先端が<strong>":'궤적의 마지막 두 점 사이에서 배트 끝이 <strong>')+fmt(abs(change))+' cm '+(change>=0?(JA?"上がりました。":'올라갔어요.'):(JA?"下がりました。":'내려갔어요.'))+'</strong>'+(v1&&abs(B.rawLaunchAngleDeg-B.launchAngleDeg)>.05?(JA?"打出角は補正で<strong>":' 발사각은 보정 후 <strong>')+fmt(abs(B.rawLaunchAngleDeg-B.launchAngleDeg))+'° '+(B.rawLaunchAngleDeg>B.launchAngleDeg?(JA?"下がりました。":'낮아졌어요.'):(JA?"上がりました。":'높아졌어요.'))+'</strong>':'')
+  }else if(v1)words=(JA?"打出角は補正前の":'게임이 계산한 발사각은 보정 전 ')+fmt(B.rawLaunchAngleDeg)+(JA?"°から補正後の":'°에서 보정 후 ')+fmt(B.launchAngleDeg)+(JA?"°に変わりました。":'°로 바뀌었어요.');
+  else words=(JA?"グラフを押すと、その時点のバットとボールの位置を確認できます。":'그래프에서 원하는 지점을 누르면 그 순간의 배트와 공 위치를 확인할 수 있어요.');
+  $('insight').innerHTML=words;refresh()
+}
+function drawGraph(value){
+  const {c,w,h}=surface($('chart'));if(!w||!h)return;
+  let x0=34,y0=12,x1=w-15,y1=h-24,x=f=>mix(x0,x1,f/D.last),y=v=>mix(y1,y0,(v-minY)/(maxY-minY));
+  for(let j=0;j<=2;j++){
+    let v=mix(minY,maxY,j/2),uy=y(v);
+    line(c,[[x0,uy],[x1,uy]],'#344150',1,[3,4]);type(c,x0-7,uy,fmt(v,Number.isInteger(v)?0:1),muted,12,'right')
+  }
+  for(let j=0;j<=4;j++){
+    let t=D.dur*j/4;
+    type(c,x(D.last*j/4),h-8,fmt(t,D.dur<.4?2:1)+(j===4?'s':''),muted,12,'center')
+  }
+  let points=series.map(([f,v])=>[x(f),y(v)]);
+  let g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#4ce6c73c');g.addColorStop(1,'#4ce6c700');
+  line(c,points,mint,2);c.lineTo(x1,y1);c.lineTo(x0,y1);c.closePath();c.fillStyle=g;c.fill();
+  if(D.hit!==null){let px=x(D.hit);line(c,[[px,y0-3],[px,y1]],amber,1.2,[4,3])}
+  let i=x(frame);line(c,[[i,y0],[i,y1]],'#d0f8f189',1);disk(c,i,y(value),4.5,mint,'#0e332b',2)
+}
+function refresh(){
+  let f=frame,t=f*D.dt,u=(f-lo)/(hi-lo)*100;
+  $('seek').value=f;$('seek').setAttribute('aria-valuetext',fmt(t,3)+(JA?"秒":'초'));$('progress').style.width=u+'%';$('pin').style.left=u+'%';
+  put('now',pair?displayTime(f):fmt(t,3)+' s');$('prev').disabled=f<=lo+.00001;$('next').disabled=f>=hi-.00001;
+  if(tab===2){if(pair)$('seek').setAttribute('aria-valuetext',displayTime(f));draw3D();drawCoach();return}
+  if(pair){$('seek').setAttribute('aria-valuetext',displayTime(f));displayPair();return}
+  let val=D.bat(f).tip[1];
+  if(tab){
+    let m=D.measures(f);val=m[0];m.forEach((v,i)=>put('metric'+i,fmt(abs(v)<.05?0:v,1,true)));
+    for(let i=0;i<2;i++){let j=i===0?4:0,v=sub(D.pose(f,j),D.pose(0,j));put('e'+i,fmt(hypot(v[0],v[2])*100)+' cm')}
+    put('e2',signed(Math.asin(clamp(D.bat(f).dir[1],-1,1))/deg));
+    put('status',(D.hit!=null&&abs(D.hit-f)<.005?(JA?"打撃 · ":'임팩트 · '):'')+fmt(t,3)+(JA?"秒":'초'));
+  }
+  put('readout',tab?fmt(val,1,true)+' cm':fmt(val,2)+' m');
+  draw3D();drawGraph(val)
+}
+function syncLayers(){document.querySelectorAll('[data-layer]').forEach(b=>pressed(b,layer[b.dataset.layer]))}
+function setCam(name,draw=true){
+  cam=name;[yaw,pitch]=views[name].map(v=>v*deg);zoom=1;syncCam();if(draw)draw3D()
+}
+function syncCam(){document.querySelectorAll('[data-view]').forEach(b=>pressed(b,b.dataset.view===cam))}
+function pause(){
+  clip=null;syncClip();
+  playing=false;cancelAnimationFrame(raf);icon($('play'),'play',(JA?"再生 (Space)":'재생 (Space)'))
+}
+function seek(f){
+  pause();initial=false;frame=clamp(f,lo,hi);refresh()
+}
+function run(t){
+  if(!playing)return;
+  frame+=min(.1,max(0,t-prevTime)/1000)*(clip ? 0.1 :Number($('rate').value))/D.dt;prevTime=t;
+  if(clip&&frame>=clip.to){frame=clip.to;pause();refresh();return}
+  if(frame>hi){if(loop)frame=lo+(frame-lo)%(hi-lo);else{frame=hi;pause()}}
+  refresh();if(playing)raf=requestAnimationFrame(run)
+}
+function toggle(){
+  if(playing){pause();return}
+  if(initial||frame>=hi-.0001)frame=lo;
+  initial=false;playing=true;icon($('play'),'pause',(JA?"一時停止 (Space)":'일시 정지 (Space)'));prevTime=performance.now();raf=requestAnimationFrame(run)
+}
+function step(n){seek(n<0?ceil(frame-1e-6)-1:floor(frame+1e-6)+1)}
+function setZoom(v){zoom=clamp(v,.42,3.2);draw3D()}
+function expand(){
+ let on=$('panel').classList.toggle('big');icon($('expand'),on?'shrink':'expand',on?(JA?"縮小 (Esc)":'화면 축소 (Esc)'):(JA?"画面拡大":'화면 확대'));
+}
+function showHelp(){pause();$('guide').showModal()}
+$('help').onclick=$('caution').onclick=showHelp;$('close').onclick=()=>$('guide').close();
+$('guide').onclick=e=>{let r=$('guide').getBoundingClientRect();if(e.target===$('guide')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('guide').close()};
+$('result').onclick=()=>showTab(0);$('movement').onclick=()=>showTab(1);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('play').onclick=toggle;
+$('loop').onclick=()=>{loop=!loop;pressed($('loop'),loop)};
+$('toHit').onclick=()=>{if(jumpFrame!==null)seek(jumpFrame)};
+$('seek').oninput=e=>seek(Number(e.currentTarget.value));
+$('reset').onclick=()=>setCam('free');$('expand').onclick=expand;
+$('plus').onclick=()=>setZoom(zoom*1.18);$('minus').onclick=()=>setZoom(zoom/1.18);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setCam(b.dataset.view));
+document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{let k=b.dataset.layer;layer[k]=!layer[k];syncLayers();draw3D()});
+window.addEventListener('keydown',e=>{
+ if(!D)return;
+ if(e.key==='Escape'&&$('panel').classList.contains('big')){expand();return}
+ if($('guide').open||e.target.tagName==='SELECT'||e.target.tagName==='SUMMARY'||e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.code==='Space'&&!(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&e.target.id!=='play')){e.preventDefault();toggle()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+});
+const screen3d=$('view'),pts=new Map(),point=e=>[e.clientX,e.clientY],span=()=>dist(...pts.values());
+screen3d.onwheel=e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0012))};
+screen3d.onpointerdown=e=>{screen3d.setPointerCapture(e.pointerId);pts.set(e.pointerId,point(e))};
+screen3d.onpointermove=e=>{
+ if(!pts.has(e.pointerId))return;
+ let prev=pts.get(e.pointerId),now=point(e),s=pts.size===2?span():1;pts.set(e.pointerId,now);
+ if(pts.size===2){setZoom(zoom*span()/(s||1));return}
+ if(pts.size!==1)return;
+ let dx=now[0]-prev[0],dy=now[1]-prev[1];
+ if(!dx&&!dy)return;
+ if(cam!=='flight')cam='free';yaw+=dx*.009;pitch=clamp(pitch+dy*.008,-.15,PI/2);syncCam();draw3D()
+};
+screen3d.onlostpointercapture=screen3d.onpointerup=screen3d.onpointercancel=e=>pts.delete(e.pointerId);
+function graphSeek(e){let rect=$('chart').getBoundingClientRect();seek((e.clientX-rect.left-34)/(rect.width-49)*D.last)}
+$('chart').onpointerdown=e=>{$('chart').setPointerCapture(e.pointerId);graphSeek(e)};
+$('chart').onpointermove=e=>{if($('chart').hasPointerCapture(e.pointerId))graphSeek(e)};
+let timeout;
+function error(s){put('message',s);$('message').hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>$('message').hidden=true,4300)}
+
+$('open').onclick=$('choose').onclick=()=>selectLog('open');
+$('file').onchange=e=>{let files=Array.from(e.target.files);e.target.value='';loadLogs(files,slotMode)};
+document.ondragover=e=>{e.preventDefault();document.body.classList.add('dragging')};document.ondragleave=e=>{if(!e.relatedTarget)document.body.classList.remove('dragging')};document.ondrop=e=>{e.preventDefault();document.body.classList.remove('dragging');loadLogs(Array.from(e.dataTransfer.files),pair?'B':'open')};
+// Procedural illustration, with no captured player data. Units are metres and seconds.
+function sampleSwing(variant=0) {
+  const b=Number(variant),dt=1/60,n=b?88:85,impact=b?34:30;
+  const hitPosition=b?.76:.54;
+  const rows={kind:'batting-replay',version:1,frameCount:n,frameDelta:dt,boneCount:21,
+    bonePos:[],batPos:[],batEuler:[],ballPos:[]};
+  const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+  const smooth=(t,a,w)=>(1+Math.tanh((t-a)/w))/2;
+  const ring=a=>[sin(a),0,cos(a)];
+  const hinge=(p,q,guide,length)=>{
+    const edge=sub(q,p),v=unit(edge),out=unit(sub(guide,scale(v,dot(guide,v))));
+    return add(interp(p,q,.5),scale(out,sqrt(max(0,length**2-dot(edge,edge)*.25))))
+  };
+  function rig(t){
+    const stride=ease((t+.35)/.33),load=sin(PI*ease((t+.48)/.45));
+    const sweep=smooth(t,-.005,.108+b*.018),finish=ease((t-.012)/.295);
+    const hip=(-12+113*smooth(t,-.046+b*.036,.113)+8*finish)*deg;
+    const shoulder=(-26+147*smooth(t,-.01+b*.008,.09)+15*finish)*deg;
+    const pelvis=[-1.02-.05*stride,1.027-.042*stride+b*.012*load+.034*finish,.16-.246*stride+.04*load];
+    const spine=add(pelvis,[.028,.095,0]),chest=add(pelvis,[.1,.285,.025]);
+    const neck=add(pelvis,[.153+.025*stride,.53-b*.043*stride+.04*finish,.042]);
+    const head=add(neck,[.031,.102,.004]);
+    const s0=scale(ring(shoulder),.19),hip0=scale(ring(hip),.095);
+    const shoulderBase=add(neck,[-.025,-.081,0]),lu=add(shoulderBase,s0),ru=sub(shoulderBase,s0);
+    const swingTheta=(-101+230*smooth(t,.009+b*.005,.082+b*.012)+6*finish);
+    const drop=-59+74*smooth(t,-.118,.039)+12*b*smooth(t,-.018,.032)-62*smooth(t,.084,.062)+21*finish;
+    const e=[0,swingTheta,-90-drop];
+    const axis=rotate(euler(e),[0,1,0]);
+    const arc=PI*(sweep-.46);
+    const grip=add(pelvis,[.12+.415*cos(arc),.412-.356*ease((t+.235)/.193)+.578*ease((t+.027)/.209)-b*.037*stride,.04-.44*sin(arc+.41)-.087*stride]);
+    const lHand=add(grip,scale(axis,.099)),rHand=add(grip,scale(axis,.012));
+    const lHip=add(pelvis,hip0),rHip=sub(pelvis,hip0);
+    const lf=[-.991,.115+.06*finish,.381],rf=[-1.026,.112+.105*load,-.215-.27*stride];
+    const bones=[pelvis,spine,chest,neck,head,add(shoulderBase,scale(s0,.45)),lu,
+      hinge(lu,lHand,[-.32,-1,1.6],.355),lHand,sub(shoulderBase,scale(s0,.45)),ru,
+      hinge(ru,rHand,[.5,-1,-.52],.355),rHand,lHip,hinge(lHip,lf,[1,0,-.38*stride],.48),lf,rHip,hinge(rHip,rf,[1,0,-.17],.48),rf,add(lf,[.177,-.085-.06*finish,-.054-.073*stride]),add(rf,[.17,-.079,-.092])];
+    return {bones,e,grip,axis,tip:add(grip,scale(axis,.93)),barrel:add(grip,scale(axis,.93*(1+hitPosition)/2))};
+  }
+  const zero=rig(0),contact=add(zero.barrel,[0,.071,-.033]),theta=(b?11.7:24.2)*deg;
+  const speed=b?116.3:129.4,dir=(b?-9:13)*deg;
+  for(let i=0;i<n;i++){
+    const t=(i-impact)*dt,p=rig(t);rows.bonePos.push(...p.bones);rows.batPos.push(p.grip);rows.batEuler.push(p.e);
+    const v=t<0?[.23,-2.15,35.9]:scale([-sin(dir)*cos(theta),sin(theta),-cos(dir)*cos(theta)],speed/3.6);
+    rows.ballPos.push(add(contact,add(scale(v,t),[0,-2.15*t*t,0])))
+  }
+  const pointVelocity=scale(sub(rig(.001).barrel,rig(-.001).barrel),500);
+  rows.battingInfo={hit:true,hitTimeSeconds:impact*dt,batTypeName:JA?'デモ':'예시',power:{baseBatSpeedKmh:b?122.8:134.8},
+    contact:{hitPosition,hitPercentage:b?.86:.99},
+    ball:{exitSpeedKmh:speed,launchAngleDeg:theta/deg,horizontalAngleDeg:dir/deg},
+    diagnostics:{calculation:{inputBallSpeedKmh:129.5,batLengthMeters:.93},contact:{launchBallPosition:contact,ballRadiusMeters:.057},
+      geometry:{contactMotion:{pointVelocityMps:pointVelocity}}}};
+  return Object.assign(parse(rows),{name:(JA?'デモスイング ':'가상 스윙 ')+(b?'B':'A'),demo:true})
+}
+
+// Motion data and game-derived values remain distinct. The four topics use one shared interval.
+const lang=(ko,ja)=>JA?ja:ko;
+const spanMS=150,backMS=40;
+function atTime(s,f,ms){return clamp(f+ms/(s.dt*1000),0,s.last)}
+function tipDistance(s,f){
+ const begin=atTime(s,f,-backMS);
+ if((f-begin)*s.dt<.039999)return null;
+ let len=0,p=s.bat(begin).tip;
+ for(let i=1;i<=10;i++){const q=s.bat(mix(begin,f,i/10)).tip;len+=dist(p,q);p=q}
+ return len/.04;
+}
+function peakTime(s,from,end){
+ if(end<=from)return from;
+ const points=min(550,max(5,ceil(end-from))),step=(end-from)/points;
+ let best=from,m=-1;
+ for(let i=0;i<=points;i++){
+  const f=from+step*i,v=tipDistance(s,f);
+  if(finite(v)&&v>m){best=f;m=v}
+ }
+ return best
+}
+function axisTurn(s,f,j,k){
+ const v=sub(s.pose(f,j),s.pose(f,k));
+ return hypot(v[0],v[2])<.025?null:atan2(v[0],v[2])/deg
+}
+const wrapAngle=(a,b)=>(a-b+540)%360-180;
+function feedbackData(s,f){
+ const ef=ms=>atTime(s,f,ms);
+ const h=k=>s.pose(ef(k),4)[1],p=k=>s.pose(ef(k),0)[1];
+ const anchor=h(-spanMS),y=k=>s.bat(ef(k)).tip[1]*100;
+ const cleanPose=h(0)-p(0)>.18&&anchor-p(-spanMS)>.18;
+ let vprev=tipDistance(s,ef(-backMS)),vnow=tipDistance(s,f);
+ let sh0=axisTurn(s,ef(-spanMS),6,10),pel0=axisTurn(s,ef(-spanMS),13,16);
+ const samples=Array.from({length:61},(_,i)=>{
+  let t=-spanMS+i*spanMS/60,ff=ef(t),sh=axisTurn(s,ff,6,10),pel=axisTurn(s,ff,13,16);
+  return {t,path:y(t),speed:tipDistance(s,ff),head:cleanPose?(h(t)-anchor)*100:null,
+    sh:finite(sh)&&finite(sh0)?wrapAngle(sh,sh0):null,pel:finite(pel)&&finite(pel0)?wrapAngle(pel,pel0):null}
+ });
+ const low=samples.reduce((a,b)=>a.path<=b.path?a:b);
+ const peak=samples.reduce((a,b)=>!finite(b.speed)||a.speed>=b.speed?a:b);
+ let usableTurn=samples.every(a=>finite(a.sh)&&finite(a.pel));
+ for(let i=0;i<samples.length;i++){
+   let row=samples[i],prev=samples[i-1];
+   if(prev&&usableTurn)for(let k of ['sh','pel'])row[k]=prev[k]+wrapAngle(row[k],prev[k]);
+   row.turn=usableTurn?row.sh-row.pel:null
+ }
+ const peakRotation=key=>{
+  if(!usableTurn)return null;
+  let largest=0,time=0;
+  for(let i=16;i<samples.length;i++){
+   const angle=abs(samples[i][key]-samples[i-16][key]);
+   if(angle>largest){largest=angle;time=samples[i].t}
+  }
+  return largest>=1?time:null
+ };
+ const shoulder=peakRotation('sh'),hip=peakRotation('pel');
+ let rotation=finite(shoulder)&&finite(hip)?shoulder-hip:null;
+ const end=samples.at(-1);
+ return {s,samples,low,peak,sh:usableTurn?end.sh:null,pel:usableTurn?end.pel:null,shoulder,hip,prev:vprev,vnow,
+  speed:finite(vprev)&&finite(vnow)?vnow-vprev:null,
+  head:end.head,hipDrop:cleanPose?100*(p(0)-p(-spanMS)):null,
+  path:y(0)-low.path,delta40:y(0)-y(-backMS),height:y(0),turn:rotation};
+}
+function analyzeInterval(a,b,pairState){
+ const synchronized=!b?a.hit!==null:pairState.sync==='hit';
+ let end,startRange=0,last=a.last;
+ if(b){startRange=pairState.lo;last=pairState.hi}
+ if(synchronized)end=a.hit;
+ else end=peakTime(a,min(last,startRange+(spanMS+backMS)/(1000*a.dt)),last);
+ const duration=(end-startRange)*a.dt;
+ const start=end-spanMS/(1000*a.dt);
+ const logs=b?[a,b]:[a];
+ const frames=b?[end,clamp((end*a.dt+pairState.shift)/b.dt,0,b.last)]:[end];
+ const result={synchronized,end,start,frames,logs};
+ if(duration<.149999||logs.some(s=>s.dt>.04))return {...result,reason:'short'};
+ const data=logs.map((s,i)=>feedbackData(s,frames[i]));
+ return {...result,data}
+}
+
+// The game's contact scale is independent of the 3D skeleton and of the 150 ms analysis window.
+function impactStats(s){
+ const unavailable=s.info.hit===false;
+ const check=v=>finite(v)&&abs(v)<=1.0000001?Number(clamp(v,-1,1).toFixed(7)):null;
+ const source=[['contact.hitPosition',s.info.contact?.hitPosition],['diagnostics.contact.resolvedHitPosition',s.contact?.resolvedHitPosition],['diagnostics.contact.rawHitPosition',s.contact?.rawHitPosition],['diagnostics.calculation.rawHitPosition',s.calc?.rawHitPosition]];
+ const found=!unavailable&&source.find(([k,v])=>finite(check(v)));
+ const value=found?check(found[1]):null;
+ const p=s.info.contact?.hitPercentage;
+ const quality=(!unavailable&&finite(p)&&p>=0&&p<=1)?p*100:null;
+ const offset=finite(value)?value-.5:null;
+ const sweet=finite(value)&&value>=.4&&value<=.6;
+ return {value,offset,sweet,quality,unavailable,field:found?found[0]:null,resolved:check(s.contact?.resolvedHitPosition),raw:check(s.contact?.rawHitPosition)}
+}
+function spotLabel(x,prefix=''){
+ const t=lang;
+ if(x.unavailable)return prefix+t('미접촉','接触なし');
+ if(x.value===null)return prefix+t('위치 기록 없음','位置の記録なし');
+ let delta=abs(x.offset),step=rounded(delta,delta<.01?3:2);
+ if(!delta)return prefix+t('스윗스폿 정중앙','芯の中心');
+ const side=x.offset<0?t('손잡이 쪽','グリップ側'):t('끝 쪽','先端側');
+ return prefix+(x.sweet?t('스윗스폿 안','芯の範囲内'):t('스윗스폿 밖','芯の範囲外'))+' · '+t('중심에서 '+side+' '+step,'中心から'+side+'に'+step)
+}
+function spotAdvice(entries){
+ const [a,b]=entries,t=lang;
+ if(entries.some(x=>!finite(x.value)))return t('실제 접촉 위치가 기록된 로그를 열어보세요. 이 값이 없으면 3D 화면만 보고 배트에 맞은 위치를 추측하지 않아요.','接触位置が記録されたログを開いてください。3D表示だけで打点は推定しません。');
+ if(b){
+   let diff=abs(a.offset)-abs(b.offset);
+   const lead=abs(diff)<.0005?t('두 타점이 중심에서 같은 거리예요.','2つの打点は中心から同じ距離です。'):t((diff>0?'B':'A')+'가 중심에 '+rounded(abs(diff),abs(diff)<.01?3:2)+' 더 가까워요.',(diff>0?'B':'A')+'の方が中心に'+rounded(abs(diff),abs(diff)<.01?3:2)+'近いです。');
+   return lead+' '+t('같은 코스에서 다시 쳐서 어느 스윙이 0.40~0.60에 더 자주 들어오는지 확인하세요.','同じコースで繰り返して、どちらが0.40〜0.60に入りやすいか比べましょう。')
+ }
+ if(a.sweet)return t('이미 스윗스폿 안에 맞았어요. 지금 거리에서 같은 코스의 공을 세 번 더 치고, 타점이 이 범위에 모이는지 보세요.','芯の範囲内です。今の距離で同じコースの球をあと3回打ち、打点がここに集まるか確認しましょう。');
+ return a.offset<0?t('같은 코스에서도 손잡이 쪽에 반복해서 맞는다면, 공에서 조금 더 떨어져 서 보고 타점이 0.50에 가까워지는지 비교하세요.','同じコースでグリップ寄りの当たりが続くなら、球から少し離れて打点が0.50に近づくか確かめましょう。'):t('같은 코스에서도 배트 끝에 반복해서 맞는다면, 공에 조금 더 가까이 서 보고 타점이 0.50에 가까워지는지 비교하세요.','同じコースで先端寄りの当たりが続くなら、球に少し近づいて打点が0.50に近づくか確かめましょう。')
+}
+function fillImpact(){
+ const all=coach.logs.map(impactStats),[a,b]=all,t=lang;coach.spots=all;
+ const size=all.some(q=>finite(q.value)&&abs(q.value*100-round(q.value*100))>.0001)?4:2;
+ const label=(x,i)=>b?(i?'B  ':'A  '):'';
+ const synced=coach.synchronized;
+ put('coachTime',D.demo?t('가상 예시','デモ'):t('JSON 기록','JSON記録'));
+ put('coachKey',t('배트에 맞은 위치','バットの打点位置'));
+ put('coachA',b?'A':'');put('coachValue',rounded(a.value,size));put('coachUnit','');
+ $('coachValues').classList.toggle('two',!!b);
+ $('coachSecond').hidden=$('coachDelta').hidden=!b;
+ if(b){put('coachValueB',rounded(b.value,size));put('coachUnitB','');put('coachDiff',delta(a.value,b.value,size))}
+ put('coachSummary',all.map((q,i)=>spotLabel(q,label(q,i))).join('\n'));
+ put('cueTitle',t('다음 스윙에서','次のスイングで'));put('coachAdvice',spotAdvice(all));
+ put('chartMetric',t('스윗스폿','芯の範囲'));put('coachCursor','0.40 – 0.60');
+ $('coachChart').setAttribute('aria-label',t('배트 위 타점. 손잡이 −1, 중심 0.50, 끝 1.','バット上の打点。グリップは−1、芯は0.50、先端は1。'));
+ put('percentLabel',t('게임 기록','ゲーム記録')+' · hitPercentage');
+ put('percentData',all.map((q,i)=>label(q,i)+(finite(q.quality)?rounded(q.quality,2)+'%':'—')).join('    '));
+ $('percentRow').hidden=!all.some(q=>finite(q.quality));
+ $('cueJump').hidden=!synced;put('cueJump',t('임팩트','打撃時'));$('cueJump').title=t('임팩트로 이동','打撃へ移動');
+ $('cueJump').onclick=()=>{seek(coach.end);if(innerWidth<=1000)$('viewport').scrollIntoView({block:'center',behavior:'smooth'})};
+ $('clipPlay').hidden=!synced||!coach.data;
+ $('cueView').hidden=!synced;put('cueView',t('측면 보기','横から見る'));
+ const note=t('손잡이 −1.00, 배트 끝 1.00에서 중심을 0.50으로 두고 0.40~0.60을 스윗스폿으로 표시해요. 위치 차이는 이 눈금 기준이에요. hitPercentage는 게임이 따로 기록한 값에 100을 곱했어요.','グリップ−1.00、先端1.00、中心0.50とし、0.40〜0.60を芯としています。差はこの目盛りを使います。hitPercentageはゲームの別の記録値を100倍したものです。');
+ const detail=all.map((q,i)=>q.field?label(q,i)+'battingInfo.'+q.field+' = '+rounded(q.value,size)+(finite(q.resolved)?' · resolvedHitPosition '+rounded(q.resolved,4):'')+(finite(q.raw)?' · rawHitPosition '+rounded(q.raw,4):''):'');
+ put('calcLabel',t('판정 기준과 원본 수치','判定基準と元の数値'));put('calcText',[note,...detail].filter(Boolean).join('\n'));
+ $('coachFormula').open=false;drawCoach()
+}
+function paintImpact(c,w,h){
+ const entries=coach.spots;
+ if(!entries)return;
+ const pad=18,L=pad,R=w-pad,W=R-L,cy=h*.49,x=v=>L+(v+1)/2*W,half=clamp(h*.098,10,18);
+ c.save();c.translate(L,cy);c.scale(W/400,half/18);
+ const grad=c.createLinearGradient(0,-18,0,18);
+ for(const [f,v] of [[0,'#586b80'],[.2,'#dae9f7'],[.39,'#b4c8da'],[.84,'#70879e'],[1,'#3e5266']])grad.addColorStop(f,v);
+ c.beginPath();c.moveTo(0,-8);c.quadraticCurveTo(0,-11,3,-11);c.lineTo(8,-11);c.lineTo(11,-6);c.lineTo(112,-6);
+ c.bezierCurveTo(150,-6,238,-17.8,258,-17.8);c.lineTo(391,-17.8);c.quadraticCurveTo(400,-17.8,400,-10);c.lineTo(400,10);
+ c.quadraticCurveTo(400,17.8,391,17.8);c.lineTo(258,17.8);c.bezierCurveTo(238,17.8,150,6,112,6);c.lineTo(11,6);c.lineTo(8,11);c.lineTo(3,11);c.quadraticCurveTo(0,11,0,8);c.closePath();c.fillStyle=grad;c.fill();c.clip();
+ c.fillStyle='#354c60';c.fillRect(11,-9,117,18);
+ for(let i=12;i<=123;i+=8)line(c,[[i-3,6],[i+3,-6]],'#7891a8',1.25);
+ for(let i of [131,138,365,371])line(c,[[i,-20],[i,20]],'#334e61',3);
+ c.fillStyle='#0f7e71';c.fillRect(280,-18,40,36);
+ c.fillStyle='#00eed733';c.fillRect(280,-18,40,13);
+ for(let i of [280,320])line(c,[[i,-18],[i,18]],mint,2);
+ line(c,[[300,-18],[300,18]],'#ccffed',1.5,[3,3]);
+ c.restore();const k=cy+half+11;
+ for(let [v,t,align] of [[-1,lang('손잡이 −1','グリップ −1'),'left'],[0,'0','center'],[.5,lang('중심 0.5','芯 0.5'),'center'],[1,lang('끝 1','先端 1'),'right']])
+   type(c,x(v),h-11,t,v===.5?mint:muted,12.5,align,550);
+ entries.forEach((q,i)=>{
+   if(!finite(q.value))return;
+   const cx=x(q.value),col=i?lilac:mint;
+   const same=entries.length===2&&finite(entries[0].value)&&finite(entries[1].value)&&abs(x(entries[0].value)-x(entries[1].value))<42;
+   const shift=same?(entries[0].value<=entries[1].value?1:-1)*(i?20:-20):0;
+   const dest=clamp(cx+shift,14,w-14),ay=max(14,cy-half-24),target=cy+(entries.length>1?(i?5:-5):0);
+   line(c,[[dest,ay+7],[cx,cy-half-4],[cx,target]],'#081b29',4);
+   line(c,[[dest,ay+7],[cx,cy-half-4],[cx,target]],col,1.8);
+   disk(c,cx,target,5,col,'#12232e',2.2);
+   if(entries.length>1){disk(c,dest,ay,10,col,'#182834',1.3);type(c,dest,ay+1,i?'B':'A','#122534',12,'center',800)}
+   else type(c,dest,ay,rounded(q.value,2),col,14,'center',700)
+ })
+}
+
+let topic='spot',coach=null,clip=null;
+const wordsFor={
+ spot:[['타점','打点']],
+ path:[['궤적','軌道'],['최저점 이후 상승폭','最低点からの上昇幅'],['배트 끝 높이','バット先端の高さ'],'cm','cm'],
+ speed:[['가속','加速'],['배트 끝 속도 변화','バット先端の速度変化'],['배트 끝 이동 속도','バット先端の速度'],'m/s','m/s'],
+ head:[['자세','姿勢'],['머리 높이 변화','頭の高さの変化'],['시작점 대비 높이','開始時からの高さ'],'cm','cm'],
+ turn:[['회전','回転'],['회전 속도 정점 시차','回転速度のピーク差'],['어깨 회전량 − 골반 회전량','肩の回転量 − 腰の回転量'],'ms','°']
+};
+const tr=v=>lang(...v);
+const rounded=(n,d=1,sign=false)=>finite(n)?fmt(abs(n)<.5*10**-d?0:n,d,sign):'—';
+const tv=(n,d=1)=>rounded(n,d,true);
+function feedbackText(block,key){
+ const {data,synchronized:atHit}=block,[a,b]=data,target=b||a;
+ const v=target[key],change=b?v-a[key]:0;
+ const S=(ko,ja)=>lang(ko,ja);
+ let summary='',cue='';
+ if(!finite(v)||(b&&!finite(a[key]))){
+  return [S('이 구간의 좌표나 움직임이 충분하지 않아 수치를 비교하기 어려워요.','この区間は座標や動きが足りず、数値を比較できません。'),
+   S('다른 항목을 보거나 준비 동작부터 담긴 로그를 열어보세요.','他の項目を見るか、構えから記録されたログを使ってください。')]
+ }
+ if(key==='path'){
+  if(b){
+   const diff=rounded(abs(change));
+   summary=abs(change)<.05?S('두 스윙의 배트 끝 상승폭이 비슷해요. 최저점을 지나는 순서와 타구 각도도 함께 살펴보세요.','両方の上昇幅はほぼ同じです。最低点のタイミングと打出角も比べてみましょう。'):
+     S('B의 배트 끝이 최저점에서 올라온 거리는 A보다 '+diff+'cm '+(change>0?'길어요.':'짧아요.'),'最低点からの上昇幅はBがAより'+diff+'cm'+(change>0?'大きくなっています。':'小さくなっています。'));
+   if(atHit&&finite(a.s.info.ball?.launchAngleDeg)&&finite(b.s.info.ball?.launchAngleDeg))
+    summary+=S(' 발사각 차이는 '+tv(b.s.info.ball.launchAngleDeg-a.s.info.ball.launchAngleDeg)+'°예요.',' 打出角の差は'+tv(b.s.info.ball.launchAngleDeg-a.s.info.ball.launchAngleDeg)+'°です。');
+   cue=S('측면에서 두 스윙을 겹쳐 보세요. 같은 코스에서 배트 끝이 올라오기 시작하는 시점을 비교해 보세요.','横から重ねて表示し、同じコースでバットが上がり始めるタイミングを比べましょう。');
+   if(atHit&&a.s.hasEvent&&b.s.hasEvent){
+     const ballY=s=>s.contact.launchBallPosition[1]-s.floorY;
+     const gap=(ballY(b.s)-ballY(a.s))*100;
+     if(abs(gap)>=5)cue=S('타격 순간 B의 공이 A보다 약 '+rounded(abs(gap),0)+'cm '+(gap>0?'높았어요.':'낮았어요.')+' 비슷한 높이의 공으로 다시 쳐서 상승폭 차이가 남는지 확인하세요.','打撃時の球はBの方が約'+rounded(abs(gap),0)+'cm'+(gap>0?'高めです。':'低めです。')+' 同じ高さで上昇幅の差が残るか比べてください。')
+   }
+  }else{
+   const time=round(-a.low.t);
+   summary=a.path<.05?S('이 구간에서는 배트 끝이 최저점에서 올라오는 움직임이 거의 없었어요.','この区間では先端が最低点からほとんど上がっていません。'):
+    S((atHit?'임팩트':'구간 끝')+' 약 '+time+'ms 전에 배트 끝이 가장 낮았어요.',(atHit?'インパクト':'区間の終わり')+'の約'+time+'ms前にバット先端が最も低くなりました。');
+   if(a.path>=.05&&-a.low.t<a.s.dt*1000)summary+=S(' 한 프레임보다 짧은 구간이라 최저점 시각은 추정치예요.',' 1コマ未満の差なので最低点の時刻は推定です。');
+   else if(atHit&&finite(a.s.attack))summary+=S(' 판정에 쓰인 타점의 이동각은 '+tv(a.s.attack)+'°예요.',' 打点の移動角は'+tv(a.s.attack)+'°です。');
+   cue=a.path<.05?S('같은 높이의 공에서 스윙을 조금 일찍 시작해 보세요. 낮아지던 배트 끝이 타격 전에 수평에 가까워지는지 비교하세요.','同じ高さの球で少し早めに始動し、先端が打撃前に水平に近づくかを比べましょう。'):
+    S('측면에서 최저점과 타격 구간을 확인하세요. 같은 코스의 공을 세 번 더 쳐서 이 상승폭이 반복되는지 보세요.','横から最低点と打撃付近を確認し、同じコースであと3回、上昇幅を比べましょう。')
+  }
+ }else if(key==='speed'){
+   summary=S((b?'B는 ':'')+'직전 40ms와 마지막 40ms를 비교하면 배트 끝 평균 속도가 '+rounded(target.prev)+'m/s에서 '+rounded(target.vnow)+'m/s로 '+(abs(v)<.05?'거의 같았어요.':v>0?'높아졌어요.':'낮아졌어요.'),(b?'Bの':'')+'最後の40msずつの先端速度は'+rounded(target.prev)+'m/sと'+rounded(target.vnow)+'m/sでした。');
+   cue=v<0?S('속도가 가장 높았던 구간을 느리게 보세요. 다음에는 준비 동작을 조금 늦춰 마지막 구간의 속도 변화를 비교하세요.','最速の区間をスローで確認し、次は始動を少し遅らせて終盤の速度を比べましょう。'):
+    S('준비 동작의 크기를 한 번만 줄여 보세요. 같은 구속에서 마지막 40ms의 속도와 타구 속도가 유지되는지 비교하세요.','構えの動きを少し小さくし、同じ球速で最後の40msの速度と打球速度を比べましょう。');
+ }else if(key==='head'){
+   summary=S((b?'B의 ':'')+'이 150ms 동안 아바타의 머리 높이는 '+tv(v)+'cm, 골반 높이는 '+tv(target.hipDrop)+'cm 변했어요.',(b?'Bでは':'')+'最後の150msでアバターの頭の高さが'+tv(v)+'cm、腰の高さが'+tv(target.hipDrop)+'cm変化しました。');
+   cue=abs(v-target.hipDrop)>2?S('머리와 골반 높이의 변화가 달라요. 같은 높이의 공을 치면서 상체가 숙여지는 시점도 같은지 측면에서 확인하세요.','頭と腰の高さの変化に差があります。同じ高さの球で上体が傾くタイミングを横から確認しましょう。'):
+    S('같은 코스에서 머리와 골반이 함께 움직이는지 다시 확인하세요. 아바타의 위치만으로 시선이나 체중 이동은 알 수 없어요.','同じコースで頭と腰が一緒に動くかを確認してください。視線や体重移動は座標だけでは分かりません。');
+ }else{
+   const gap=round(abs(v)),frameMS=1000*target.s.dt;
+   summary=S((b?'B에서 ':'')+(abs(v)<frameMS?'어깨와 골반의 회전 속도 정점이 한 프레임 안에 있어요.':(v>0?'골반':'어깨')+'의 회전 속도가 약 '+gap+'ms 먼저 정점에 닿았어요.'),(b?'Bは':'')+(abs(v)<frameMS?'肩と腰の回転速度のピークは1コマ以内です。':(v>0?'腰':'肩')+'の回転速度が約'+gap+'ms早くピークに達しました。'));
+   if(target.hip===0||target.shoulder===0)summary+=S(' 구간 끝에서 정점을 찍어 이후 더 빨라졌을 수도 있어요.',' 区間の最後が最大で、その後さらに速くなる可能性があります。');
+   cue=S('위에서 보며 어깨와 골반이 돌아가는 순서를 확인하세요. 공이 잘 맞았던 스윙에서도 두 정점 사이의 간격이 비슷한지 비교하세요.','上から肩と腰が回る順序を確認しましょう。うまく打てたスイングとピークの差を比べてみてください。');
+ }
+ if(b&&key==='speed'){
+   summary=S('마지막 40ms의 평균 속도는 A가 '+rounded(a.vnow)+'m/s, B가 '+rounded(b.vnow)+'m/s예요.','最後の40msの平均速度はAが'+rounded(a.vnow)+'m/s、Bが'+rounded(b.vnow)+'m/sです。');
+   cue=S('두 스윙의 마지막 40ms를 비교하세요. 속도가 더 많이 붙은 스윙에서 타구 속도도 높았는지 타격 결과 탭에서 확인하세요.','最後の40msで速度がより伸びた方の打球が速いか、打撃結果タブで比べてください。')
+ }
+ if(b&&key==='head'){
+   const gap=abs(abs(v)-abs(a.head));
+   summary=S('머리 높이의 변화 폭은 '+(gap<.05?'두 스윙이 비슷해요.':'B가 A보다 '+rounded(gap)+'cm '+(abs(v)>abs(a.head)?'커요.':'작아요.'))+' 골반은 A가 '+tv(a.hipDrop)+'cm, B가 '+tv(b.hipDrop)+'cm 변했어요.','頭の高さの変化はAが'+tv(a.head)+'cm、Bが'+tv(v)+'cmです。腰はAが'+tv(a.hipDrop)+'cm、Bが'+tv(b.hipDrop)+'cm変化しました。')
+ }
+ if(b&&key==='turn'){
+   const seq=r=>abs(r.turn)<1000*r.s.dt?S('거의 동시','1コマ以内'):r.turn>0?S('골반 먼저','腰が先'):S('어깨 먼저','肩が先');
+   summary=S('어깨와 골반의 회전 속도 정점을 비교하면 A는 '+seq(a)+', B는 '+seq(b)+'예요.','回転速度のピークはAが「'+seq(a)+'」、Bが「'+seq(b)+'」です。');
+   if([a,b].some(r=>r.hip===0||r.shoulder===0))summary+=S(' 구간 끝에서 최대가 나온 경우 이후 더 빨라질 수 있어요.',' 区間の終点が最大なら、その後さらに速くなることがあります。');
+ }
+ if(!atHit)cue=S('타격 시각에 맞춘 구간이 아니에요. 타격 직전 움직임을 보려면 임팩트가 기록된 로그를 임팩트 기준으로 보세요.','打撃時刻を基準とする区間ではありません。判定時刻のあるログをインパクト基準でご覧ください。');
+ return [summary,cue]
+}
+function bindCoach(){
+ let el=$('coachOptions');
+ Object.entries(wordsFor).forEach(([key,n])=>{
+   const b=document.createElement('button');b.dataset.key=key;b.textContent=tr(n[0]);b.onclick=()=>{topic=key;fillCoach()};el.appendChild(b)
+ });
+ $('coachTab').onclick=()=>showTab(2);
+ $('coachTab').textContent=lang('피드백','アドバイス');
+ $('clipPlay').onclick=()=>{if(clip){pause();return}if(!coach?.data)return;
+   seek(coach.start);toggle();clip={to:coach.end};syncClip();
+   if(innerWidth<=1000)$('viewport').scrollIntoView({block:'center',behavior:'smooth'})
+ };
+ $('cueView').onclick=()=>{if(pair)setLayout('over');setCam(topic==='turn'?'top':'side');seek(coach.end);
+   if(innerWidth<=1000)$('viewport').scrollIntoView({block:'center',behavior:'smooth'})};
+ $('coachSync').onclick=()=>newPair(D,pair.logs[1],pair.layout,'hit',pair.coord,null,true);
+ $('coachChart').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);seekCoach(e)};
+ $('coachChart').onpointermove=e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))seekCoach(e)};
+}
+function syncClip(){
+ put('clipText',clip?lang('구간 일시정지','区間を一時停止'):lang('구간 재생 · 0.1×','区間再生 · 0.1×'));
+ icon($('clipIcon'),clip?'pause':'play');
+}
+function seekCoach(e){
+ if(!coach?.data||topic==='spot')return;
+ const r=$('coachChart').getBoundingClientRect();
+ seek(mix(coach.start,coach.end,clamp((e.clientX-r.left-37)/(r.width-52),0,1)))
+}
+function initCoach(){
+ coach=analyzeInterval(D,pair?.logs[1],pair);
+ if(topic==='spot'&&!coach.logs.some(s=>finite(impactStats(s).value))&&coach.data)topic='path';
+ fillCoach();refresh()
+}
+function fillCoach(){
+ const ok=!!coach.data;
+ const band=$('focusBand');band.hidden=!ok;
+ if(ok){band.style.left=100*(coach.start-lo)/(hi-lo)+'%';band.style.width=100*(coach.end-coach.start)/(hi-lo)+'%'}
+ $('coachOptions').hidden=false;const useSwitch=!!pair&&pair.usable&&pair.sync==='start';
+ const spot=topic==='spot';
+ $('coachOptions').querySelectorAll('button').forEach(b=>pressed(b,b.dataset.key===topic));
+ $('coachBox').classList.toggle('onSpot',spot);
+ $('coachContent').hidden=!ok&&!spot;$('shortNote').hidden=ok||spot;
+ put('shortNote',lang('구간을 계산하려면 150ms 이상의 연속 기록과 초당 25프레임 이상이 필요해요. 타격 결과와 자세 변화는 다른 탭에서 확인하세요.','150ms以上、毎秒25コマ以上のデータが必要です。打撃結果や姿勢変化は他のタブでご覧ください。'));
+ $('coachSync').hidden=!useSwitch;put('coachSync',lang('임팩트에 맞추기','打撃で揃える'));
+ if(spot){$('focusBand').hidden=!ok||!coach.synchronized;fillImpact();return}
+ $('coachChart').setAttribute('aria-label',lang('피드백 구간 그래프','アドバイス区間のグラフ'));
+ $('percentRow').hidden=true;$('cueView').hidden=false;$('clipPlay').hidden=false;
+ if(!ok)return;
+ const [a,b]=coach.data,defs=wordsFor[topic],prec=topic==='turn'?0:1;
+ const val=x=>rounded(x[topic],prec,topic!=='path');
+ put('coachTime',coach.synchronized?lang('임팩트 전 150ms · 추정','打撃前150ms・推定'):lang((pair?'A ':'')+'고속 구간 · 150ms',(pair?'A ':'')+'高速区間 · 150ms'));
+ put('coachKey',tr(defs[1]));put('coachValue',val(a));put('coachUnit',defs[3]);
+ $('coachValues').classList.toggle('two',!!b);
+ put('coachA',b?'A':'');$('coachSecond').hidden=!b;$('coachDelta').hidden=!b;
+ if(b){put('coachValueB',val(b));put('coachUnitB',defs[3]);put('coachDiff',delta(a[topic],b[topic],prec))}
+ let [summary,cue]=feedbackText(coach,topic);
+ put('coachSummary',summary);put('coachAdvice',cue);
+ put('cueTitle',lang('다음 스윙에서','次のスイングで'));
+ const focus=b||a;
+ const headPeak=focus.samples.reduce((p,q)=>abs(q.head)>abs(p.head)?q:p);
+ const events={path:[focus.low.t,lang('최저점','最低点')],speed:[focus.peak.t,lang('최고속','最速')],head:[headPeak.t,lang('최대 변화','最大変化')],turn:[focus.hip,lang('골반 정점','腰の頂点')]};
+ const [dt,label]=events[topic];const focusLabel=(b?'B ':'')+label;
+ $('cueJump').hidden=!finite(dt)||!finite(focus[topic]);
+ put('cueJump',focusLabel);$('cueJump').title=focusLabel+' · '+rounded(dt,1)+' ms';
+ $('cueJump').onclick=()=>{seek(coach.end+dt/(D.dt*1000));if(innerWidth<=1000)$('viewport').scrollIntoView({block:'center',behavior:'smooth'})};
+ put('cueView',topic==='turn'?lang('위에서 보기','上から見る'):lang('측면 보기','横から見る'));
+ put('chartMetric',tr(defs[2])+' ('+defs[4]+')');
+ put('calcLabel',lang('계산 기준','計算方法'));
+ const hints={
+ path:lang('추정 배트 끝의 마지막 높이에서 구간 최저 높이를 뺀 값이에요. 타점의 이동각과 타구 발사각은 별도 수치예요.','バット先端の終点の高さから区間の最低値を引きます。打点の移動角や打出角とは異なります。'),
+ speed:lang('마지막 40ms 동안 배트 끝이 이동한 경로의 평균 속도에서 직전 40ms의 값을 뺐어요. 게임이 부여한 배트 속도와 다를 수 있어요.','最後の40msの先端の平均速度から直前40msの値を引きます。ゲーム内の速度と異なることがあります。'),
+ head:lang('구간 끝의 머리 높이에서 구간 시작 높이를 뺀 값이에요. 머리와 골반은 아바타의 4번, 0번 좌표로 추정해요.','頭の終点と始点の高さの差です。頭と腰はアバターの4番、0番の座標から推定します。'),
+ turn:lang('40ms 동안 수평 회전량이 가장 큰 구간의 끝을 정점으로 정했어요. 어깨 정점 시각에서 골반 정점 시각을 뺀 값으로, 양수면 골반이 먼저예요. 움직임이 1° 미만이면 시차를 표시하지 않아요.','40msの水平回転量が最大の区間の終点をピークとします。肩の時刻から腰の時刻を引き、正なら腰が先です。回転が1°未満なら非表示です。')
+ };
+ put('calcText',hints[topic]+' '+(coach.synchronized?lang('0ms는 게임의 타격 판정 시각이에요.','0msはゲームの打撃判定時刻です。'):lang('0ms는 공통 재생 범위에서 첫 스윙의 배트 끝 평균 속도가 가장 높은 구간의 끝이에요. 타격 판정과는 무관해요.','0msは共通範囲で最初のスイングの先端速度が最大になる区間の終点です。打撃時刻ではありません。'))+' '+lang('시점과 위치는 프레임 사이를 보간한 추정값이에요.','時刻と位置は補間した推定値です。'));
+ $('coachFormula').open=false;
+ if(!coach.synchronized&&!useSwitch)put('coachSummary',(b?lang('공통 타격 시각이 없어 A의 빠른 구간에 맞췄어요. ','共通の打撃時刻がないため、Aの速い区間を選びました。'):lang('타격 시각이 없어 빠른 구간을 골랐어요. ','打撃時刻がないため、速い区間を選びました。'))+summary);
+ drawCoach()
+}
+function drawCoach(){
+ if(tab!==2||!coach||(!coach.data&&topic!=='spot'))return;
+ const {c,w,h}=surface($('coachChart'));if(!w||!h)return;
+ if(topic==='spot'){paintImpact(c,w,h);return}
+ const rows=coach.data,all=rows.flatMap(a=>a.samples.map(v=>v[topic]).filter(finite));
+ if(!all.length){type(c,w/2,h/2,lang('계산할 좌표가 부족해요','座標が足りません'),muted,14,'center');return}
+ const low=min(...all),high=max(...all),pad=max(.3,(high-low)*.07),y0=low-pad,y1=high+pad;
+ const left=37,right=w-15,top=12,bottom=h-24,x=t=>mix(left,right,(t+150)/150),y=v=>mix(bottom,top,(v-y0)/(y1-y0));
+ for(let i=0;i<=2;i++){
+  let value=mix(low,high,i/2);
+  if(high-low<.2){if(i!==1)continue}
+  line(c,[[left,y(value)],[right,y(value)]],'#364656',1,[3,4]);
+  type(c,left-6,y(value),rounded(value,abs(value)>100?0:1),muted,12,'right')
+ }
+ for(let t of [-150,-100,-50,0])type(c,x(t),h-8,t===0?'0 ms':String(t),t===0?amber:muted,12,'center');
+ line(c,[[right,top],[right,bottom]],amber,1.2,[3,4]);
+ rows.forEach((r,i)=>{
+  const color=i?lilac:mint,list=r.samples.filter(q=>finite(q[topic])),pts=list.map(v=>[x(v.t),y(v[topic])]);
+  if(!pts.length)return;
+  if(!i){const g=c.createLinearGradient(0,top,0,bottom);g.addColorStop(0,mint+'35');g.addColorStop(1,mint+'02');c.beginPath();
+    pts.forEach(p=>c.lineTo(...p));c.lineTo(right,bottom);c.lineTo(pts[0][0],bottom);c.closePath();c.fillStyle=g;c.fill()}
+  line(c,pts,color,2.3,i?[5,4]:[]);
+  const pt=topic==='path'?r.low:topic==='speed'?r.peak:null;
+  if(pt&&finite(pt[topic]))disk(c,x(pt.t),y(pt[topic]),4.3,'#152432',color,2);
+ });
+ const u=(frame-coach.start)/(coach.end-coach.start);
+ put('coachCursor',u>=-.0001&&u<=1.0001?rounded(-round((1-u)*spanMS+1e-7),0)+' ms':'');
+ if(u>=-.0001&&u<=1.0001){
+   let j=clamp(round(u*60),0,60),cursor=x(mix(-spanMS,0,u));line(c,[[cursor,top],[cursor,bottom]],'#dbe8f4b9',1.15);
+   rows.forEach((r,i)=>{const v=r.samples[j][topic];if(finite(v))disk(c,cursor,y(v),i?3.7:4.8,i?lilac:mint,'#172635',1.25)})
+ }
+}
+
+
+function syncHeader(){
+ const demo=!!D.demo;document.body.classList.toggle('demo',demo);
+ $('home').hidden=demo;$('demoLang').hidden=!demo;
+ put('home',lang('예시 보기','デモを見る'));
+ put('localOnly',lang('TXT · JSON 최대 2개  /  브라우저에서만 분석','TXT・JSON 2件まで  /  ブラウザ内で解析'));
+ $('compare').lastChild.textContent=demo?lang('예시 비교','デモ比較'):lang('스윙 비교','スイング比較');
+ $('compare').title=demo?lang('가상 스윙 두 개 비교','2つのデモを比較'):lang('비교할 두 번째 로그 열기','2つ目のログを開く');
+ if(pair)for(let ix of ['A','B']){
+   let b=$('change'+ix);b.disabled=demo;
+   const label=demo?$('file'+ix).textContent:lang('파일 교체 · ','ファイル変更 · ')+$('file'+ix).textContent;
+   b.title=label;b.setAttribute('aria-label',ix+' · '+label)
+ }
+}
+$('home').onclick=()=>{fileRequest++;topic='spot';showSingle(sampleSwing())};
+if(JA){$('gameList').href='/SnowRomance/?lang=ja';$('demoLang').href='/swing_lab';put('demoLang','한국어');$('coachChart').setAttribute('aria-label','アドバイス区間のグラフ')}
+
+bindPair();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const observer=new ResizeObserver(()=>{if(D)refresh()});observer.observe($('viewport'));observer.observe($('chartbox'));observer.observe($('plotbox'));
+bindCoach();showSingle(sampleSwing());observer.observe($('coachGraph'));
+</script>
+</body></html>
