@@ -383,8 +383,8 @@ body.coaching .analysis,body.coaching #comparison,body:not(.coaching) #coachBox,
 <div id="message" role="alert" hidden></div>
 
 <script>'use strict';
-if(/^\/swing_lab\/?$/i.test(location.pathname) && location.pathname!=='/swing_lab' && location.hostname==='kimpring.github.io'){
-  history.replaceState(history.state,'','/swing_lab'+location.search+location.hash);
+if(/^\/swing_lab\/$/i.test(location.pathname) && location.hostname==='kimpring.github.io'){
+  history.replaceState(history.state,'',location.pathname.slice(0,-1)+location.search+location.hash);
 }
 const JA=new URLSearchParams(location.search).get('lang')==='ja';
 if(JA){
@@ -1533,7 +1533,7 @@ function syncHeader(){
  }
 }
 $('home').onclick=()=>{fileRequest++;topic='spot';showSingle(sampleSwing())};
-if(JA){$('gameList').href='/SnowRomance/?lang=ja';$('demoLang').href='/swing_lab';put('demoLang','한국어');$('coachChart').setAttribute('aria-label','アドバイス区間のグラフ')}
+if(JA){$('gameList').href='/SnowRomance/?lang=ja';$('demoLang').href=location.pathname;put('demoLang','한국어');$('coachChart').setAttribute('aria-label','アドバイス区間のグラフ')}
 
 bindPair();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
