@@ -132,10 +132,6 @@ select option{background:#17222e;color:white}
 @media(max-width:418px){.comparebar label{font-size:0;gap:0}.bar button i{display:none}.bar .open{font-size:.8rem;height:35px}.mark{height:24px}.brand strong{font-size:1rem}.paired #comparison{padding:13px 14px}}
 @media(max-width:355px){.mark{display:none}.bar:has(#example:not([hidden])) .brand{display:none}.modes button{font-size:.73rem;padding:0 4px}.bar{gap:4px}.comparebar{padding:6px 4px}.matrix>div{font-size:.78rem}}
 
-
-
-.home{color:#d2dde7;text-decoration:none;border:1px solid #3b4d5e;border-radius:8px;display:inline-flex;gap:7px;align-items:center;font-size:.88rem;font-weight:650;padding:0 13px;min-height:37px;white-space:nowrap}
-.home:hover{background:#1f3040}.home:focus-visible{outline:2px solid var(--mint)}.home svg{width:16px}
 body.empty main,body.empty .bar button,body:not(.empty) #start{display:none}
 .empty .tag{display:inline-flex}.empty .bar{height:74px}
 #start{max-width:1030px;display:flex;flex-direction:column;min-height:calc(100svh - 100px);justify-content:center;padding:40px 0 65px}
@@ -148,7 +144,7 @@ body.empty main,body.empty .bar button,body:not(.empty) #start{display:none}
 .dragging .launch,.dragging #panel{outline:2px dashed var(--mint);outline-offset:3px}
 :lang(ja){word-break:normal}
 @media(max-width:900px){.launch{padding:42px 4% 42px 5%}.art{width:44%;margin-left:1%}.copy p{font-size:1rem}}
-@media(max-width:700px){.bar .tag{display:none}.bar{gap:7px}.home{min-height:35px;padding:0 8px;font-size:.81rem}.home svg{display:none}
+@media(max-width:700px){.bar .tag{display:none}.bar{gap:7px}
  .bar button{padding:0 8px!important;font-size:.82rem!important}.bar button i{display:none}.bar .brand{gap:1px}.bar .brand strong{font-size:1.04rem}
  body:not(.empty) .brand .mark{display:none}
  .empty .bar{height:59px}#start{min-height:calc(100svh - 65px);padding:22px 0;max-width:480px}
@@ -158,7 +154,7 @@ body.empty main,body.empty .bar button,body:not(.empty) #start{display:none}
  .hint,.privacy{font-size:.81rem}.privacy{margin:15px 2%;align-items:baseline;text-align:center}.privacy svg{display:none}
  .copy{width:100%}#choose{width:100%}
 }
-@media(max-width:500px){body:not(.empty) .brand{display:none}body:not(.empty) .bar .spacer{order:1}.home{order:0}.bar button{order:2}
+@media(max-width:500px){body:not(.empty) .brand{display:none}body:not(.empty) .bar .spacer{order:1}.bar button{order:2}
  :lang(ja) .modes button{font-size:.74rem;padding:0 5px}
  :lang(ja) .comparebar select{font-size:.73rem;padding-left:4px}
  :lang(ja) nav button{font-size:.75rem;padding:0 5px}
@@ -269,11 +265,6 @@ body.coaching .analysis,body.coaching #comparison,body:not(.coaching) #coachBox,
 
 @media(min-width:651px) and (max-width:1000px){#coachContent #percentRow{grid-area:4/2;align-self:end}#coachBox.onSpot #coachGraph{grid-area:2/2/4/3;min-height:150px}}
 
-@media(max-width:980px){.bar .tag{display:none}.bar{gap:8px}}
-@media(max-width:840px){#demoLang{display:none}.bar .mark{display:none}}
-@media(max-width:610px){body:not(.empty):not(.demo) .bar .brand{display:none}}
-@media(max-width:460px){body.demo:not(.empty) .bar .brand{display:none}.bar{gap:5px}.bar .home{margin-right:auto}}
-@media(max-width:390px){.bar button,.bar .home{padding:0 5px!important;font-size:.75rem!important}.bar{gap:3px}}
 </style>
 <body class="empty">
 <header><div class="wrap bar">
@@ -281,7 +272,6 @@ body.coaching .analysis,body.coaching #comparison,body:not(.coaching) #coachBox,
 <span class="tag">SnowRomance</span><div class="spacer"></div>
 <span id="localOnly"></span>
 <a id="demoLang" href="?lang=ja">日本語</a>
-<a class="home" id="gameList" href="/SnowRomance/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg>경기 목록</a>
 <button id="home" hidden>예시 보기</button>
 <button id="compare" title="현재 스윙 A와 비교할 스윙 B 열기"><i data-ic="compare"></i>스윙 비교</button>
 <button id="leave" class="pairOnly" title="스윙 A만 남기기"><i data-ic="close"></i>비교 종료</button>
@@ -389,7 +379,7 @@ if(/^\/swing_lab\/$/i.test(location.pathname) && location.hostname==='kimpring.g
 const JA=new URLSearchParams(location.search).get('lang')==='ja';
 if(JA){
   document.documentElement.lang='ja';
-  const ui={"임팩트":"インパクト","스윙 비교":"スイング比較","타격 ":"打撃 ","초":"秒","머리 높이":"頭の高さ","골반 높이":"腰の高さ","어깨선 회전":"肩の回転","골반선 회전":"腰の回転","배트 기울기":"バットの傾き","스윙 리플레이":"スイング再生","타격":"打撃","기록":"記録","머리 높이 변화":"頭の高さの変化","재생 (Space)":"再生 (Space)","화면 확대":"画面拡大","현재 스윙 A와 비교할 스윙 B 열기":"Aと比較するスイングBを開く","스윙 A만 남기기":"Aのみ残す","타격 로그 한 개 또는 비교할 로그 두 개 열기":"スイングログを1つまたは比較用に2つ開く","스윙 A 파일 교체":"Aのファイルを変更","A와 B 맞바꾸기":"AとBの入れ替え","스윙 B 파일 교체":"Bのファイルを変更","3D 리플레이":"3Dリプレイ","시간 정렬 기준":"時間の基準","위치 정렬 기준":"位置の基準","마우스나 손가락으로 회전할 수 있는 3차원 스윙 모션":"マウスや指で回転できる3Dスイング","카메라 시점":"カメラの視点","시점 초기화":"視点を戻す","확대":"拡大","축소":"縮小","화면에 표시할 항목":"表示項目","재생 위치":"再生位置","한 프레임 뒤로 (←)":"1コマ戻る (←)","한 프레임 앞으로 (→)":"1コマ進む (→)","재생 속도":"再生速度","반복 재생":"繰り返し","비교 그래프 항목":"比較グラフの項目","두 스윙의 변화 비교 그래프. 드래그하면 두 스윙이 함께 이동합니다.":"2つのスイングを比較するグラフ。ドラッグで同時に移動します。","시계열 그래프. 원하는 구간을 누르면 해당 시점으로 이동합니다.":"時系列グラフ。押した時点に移動します。","닫기":"閉じる","SWING LAB · 스윙 피드백":"SWING LAB · VR野球 スイング分析","경기 목록":"試合一覧","비교 종료":"比較終了","로그 열기":"ログを開く","스윙 분석":"スイング分析","연습 모드에서 저장한 로그로 스윙을 3D로 돌려보세요. 두 개를 열면 임팩트에 맞춰 궤적과 자세를 비교할 수 있어요.":"練習モードで保存したログからスイングを3Dで再生します。2つ開くと、インパクトを揃えて軌跡や姿勢を比較できます。","스윙 로그 열기":"スイングログを開く","TXT 또는 JSON · 1~2개 · 여기에 끌어놓기":"TXTまたはJSON · 1〜2件 · ここにドロップ","파일은 이 브라우저에서만 분석하며 서버에 저장하지 않아요.":"ファイルはブラウザ内だけで分析し、サーバーに保存しません。","재현 기준":"再現方法","겹쳐 보기":"重ねて表示","나란히":"並べて表示","시간":"時間","기록 시작":"記録開始","위치":"位置","시작 골반":"初期腰位置","원본 좌표":"元の座標","포수":"捕手","투수":"投手","측면":"横","위":"上","공 전체":"全軌道","골격":"骨格","배트 궤적":"バット軌跡","공 궤적":"球の軌跡","타격 결과":"打撃結果","자세 변화":"姿勢変化","배트 끝 높이":"バット先端の高さ","골반 높이 변화":"腰の高さの変化","드래그로 회전 · 휠로 확대 · 방향키로 프레임 이동":"ドラッグで回転 · ホイールで拡大 · 矢印キーでコマ送り","스윙을 재현한 방법":"スイングの再現方法"};
+  const ui={"임팩트":"インパクト","스윙 비교":"スイング比較","타격 ":"打撃 ","초":"秒","머리 높이":"頭の高さ","골반 높이":"腰の高さ","어깨선 회전":"肩の回転","골반선 회전":"腰の回転","배트 기울기":"バットの傾き","스윙 리플레이":"スイング再生","타격":"打撃","기록":"記録","머리 높이 변화":"頭の高さの変化","재생 (Space)":"再生 (Space)","화면 확대":"画面拡大","현재 스윙 A와 비교할 스윙 B 열기":"Aと比較するスイングBを開く","스윙 A만 남기기":"Aのみ残す","타격 로그 한 개 또는 비교할 로그 두 개 열기":"スイングログを1つまたは比較用に2つ開く","스윙 A 파일 교체":"Aのファイルを変更","A와 B 맞바꾸기":"AとBの入れ替え","스윙 B 파일 교체":"Bのファイルを変更","3D 리플레이":"3Dリプレイ","시간 정렬 기준":"時間の基準","위치 정렬 기준":"位置の基準","마우스나 손가락으로 회전할 수 있는 3차원 스윙 모션":"マウスや指で回転できる3Dスイング","카메라 시점":"カメラの視点","시점 초기화":"視点を戻す","확대":"拡大","축소":"縮小","화면에 표시할 항목":"表示項目","재생 위치":"再生位置","한 프레임 뒤로 (←)":"1コマ戻る (←)","한 프레임 앞으로 (→)":"1コマ進む (→)","재생 속도":"再生速度","반복 재생":"繰り返し","비교 그래프 항목":"比較グラフの項目","두 스윙의 변화 비교 그래프. 드래그하면 두 스윙이 함께 이동합니다.":"2つのスイングを比較するグラフ。ドラッグで同時に移動します。","시계열 그래프. 원하는 구간을 누르면 해당 시점으로 이동합니다.":"時系列グラフ。押した時点に移動します。","닫기":"閉じる","SWING LAB · 스윙 피드백":"SWING LAB · VR野球 スイング分析","비교 종료":"比較終了","로그 열기":"ログを開く","스윙 분석":"スイング分析","연습 모드에서 저장한 로그로 스윙을 3D로 돌려보세요. 두 개를 열면 임팩트에 맞춰 궤적과 자세를 비교할 수 있어요.":"練習モードで保存したログからスイングを3Dで再生します。2つ開くと、インパクトを揃えて軌跡や姿勢を比較できます。","스윙 로그 열기":"スイングログを開く","TXT 또는 JSON · 1~2개 · 여기에 끌어놓기":"TXTまたはJSON · 1〜2件 · ここにドロップ","파일은 이 브라우저에서만 분석하며 서버에 저장하지 않아요.":"ファイルはブラウザ内だけで分析し、サーバーに保存しません。","재현 기준":"再現方法","겹쳐 보기":"重ねて表示","나란히":"並べて表示","시간":"時間","기록 시작":"記録開始","위치":"位置","시작 골반":"初期腰位置","원본 좌표":"元の座標","포수":"捕手","투수":"投手","측면":"横","위":"上","공 전체":"全軌道","골격":"骨格","배트 궤적":"バット軌跡","공 궤적":"球の軌跡","타격 결과":"打撃結果","자세 변화":"姿勢変化","배트 끝 높이":"バット先端の高さ","골반 높이 변화":"腰の高さの変化","드래그로 회전 · 휠로 확대 · 방향키로 프레임 이동":"ドラッグで回転 · ホイールで拡大 · 矢印キーでコマ送り","스윙을 재현한 방법":"スイングの再現方法"};
   const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let el=walker.currentNode;if(el.parentElement?.matches('script,style'))continue;const key=el.data.trim();if(Object.hasOwn(ui,key))el.data=el.data.replace(key,ui[key])}
   for(const el of document.querySelectorAll('[aria-label],[title]'))for(const prop of ['aria-label','title']){const key=el.getAttribute(prop);if(key&&Object.hasOwn(ui,key))el.setAttribute(prop,ui[key])}
 }
@@ -1533,7 +1523,7 @@ function syncHeader(){
  }
 }
 $('home').onclick=()=>{fileRequest++;topic='spot';showSingle(sampleSwing())};
-if(JA){$('gameList').href='/SnowRomance/?lang=ja';$('demoLang').href=location.pathname;put('demoLang','한국어');$('coachChart').setAttribute('aria-label','アドバイス区間のグラフ')}
+if(JA){$('demoLang').href=location.pathname;put('demoLang','한국어');$('coachChart').setAttribute('aria-label','アドバイス区間のグラフ')}
 
 bindPair();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
