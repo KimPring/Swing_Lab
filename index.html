@@ -10,7 +10,7 @@ button,select,input{font:inherit;cursor:pointer;color:inherit;letter-spacing:inh
 button:hover,select:hover{background:#ffffff10;color:white}button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 button:disabled{opacity:.35;cursor:default}svg,i{display:block;flex:none}i{font-style:normal}.wrap{max-width:1480px;width:93%;margin:auto}
 header{border-bottom:1px solid #232a33;background:#0d1219}.bar,.brand,.intro,.details,.controls,.actions,.caption,.charttitle,.foot,.foot>span,.modaltitle{display:flex;align-items:center}
-.bar{height:70px;gap:16px}.brand{gap:7px}.mark{height:38px;color:var(--mint)}.brand strong{font:bold italic 1.47rem/1 Arial,sans-serif;letter-spacing:-.055em}.brand strong span{color:var(--mint);margin-left:3px}.tag{font-size:.87rem;color:var(--weak);font-weight:600;padding-left:18px;border-left:1px solid #34404c}
+.bar{height:70px;gap:16px}.brand{gap:7px}.mark{height:38px;color:var(--mint)}.brand strong{font:bold italic 1.47rem/1 Arial,sans-serif;letter-spacing:-.055em}.brand strong span{color:var(--mint);margin-left:3px}
 .spacer{flex:1}.open{background:var(--mint);color:#072c26;height:38px;padding:0 16px;font-weight:700}.open:hover{background:#94f6db;color:#062721}
 .quiet,.foot{color:var(--weak)}.intro{margin:24px 0 18px;gap:18px}h1,h2{font-weight:700;margin:0;letter-spacing:-.045em}h1{font-size:1.6rem}h2{font-size:1.25rem}.details{gap:12px;color:var(--weak);font-size:.875rem;padding-top:5px;font-weight:500;min-width:0}.details span+span{padding-left:12px;border-left:1px solid #32404e;line-height:1}#filename{max-width:27vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#ced8e2}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,29vw,410px);gap:20px;min-height:clamp(608px,calc(100svh - 222px),810px)}
@@ -59,7 +59,7 @@ dialog{color:var(--fg);padding:23px 26px;max-width:min(535px,93vw);max-height:86
  #numbers{margin:0}.plot{grid-area:1/2/3/3;margin:0}.note{grid-area:3/2/4/3;align-self:center}#extras{border-bottom:none;padding-bottom:0}.foot{flex-wrap:wrap}.intro{margin:16px 0}.bar{height:60px}
 }
 @media(max-width:650px){
- .wrap{width:94%}.bar{gap:8px}.brand strong{font-size:1.19rem}.mark{height:30px}.tag,#tips{display:none}.intro{display:grid;grid-template-columns:1fr auto;gap:3px 0}.intro .spacer{display:none}.details{grid-row:2;grid-column:1/3;padding:0;font-size:.8rem}#filename{max-width:46vw}h1{font-size:1.28rem}#help{height:30px;padding-right:2px}.open{height:35px;padding:0 11px}
+ .wrap{width:94%}.bar{gap:8px}.brand strong{font-size:1.19rem}.mark{height:30px}#tips{display:none}.intro{display:grid;grid-template-columns:1fr auto;gap:3px 0}.intro .spacer{display:none}.details{grid-row:2;grid-column:1/3;padding:0;font-size:.8rem}#filename{max-width:46vw}h1{font-size:1.28rem}#help{height:30px;padding-right:2px}.open{height:35px;padding:0 11px}
  #viewport{min-height:clamp(355px,88vw,440px)}.overlay{top:9px;left:9px;right:9px}.tools,nav,#layers{padding:2px;gap:0}nav button,.tools button{height:29px;font-size:.79rem;padding:0 7px}.tools button{width:29px}.zoom{right:9px}#layers{left:9px;bottom:9px}#layers button{font-size:.76rem;height:29px;padding:0 8px}
  .transport{padding:6px 11px 13px}.rail{height:46px}.controls{gap:3px;justify-content:space-between}.actions{gap:0}#play{height:36px;width:36px;margin:0 1px}.actions button{width:29px;padding:0}#total{display:none}.time{font-size:.82rem}.controls .spacer{display:none}#toHit{padding:0 6px;height:32px;font-size:.79rem}#toHit i{display:none}.speed select{height:32px;font-size:.8rem;padding:0 18px 0 4px}.speed i{top:9px;right:0}#loop{padding:0 6px;height:32px}.analysis{display:flex;gap:15px;padding:15px 20px 20px}.note{align-self:stretch}#extras{border-bottom:1px solid var(--edge);padding-bottom:14px}#tabs{min-height:52px}.foot{margin-top:10px}
 }
@@ -133,7 +133,7 @@ select option{background:#17222e;color:white}
 @media(max-width:355px){.mark{display:none}.bar:has(#example:not([hidden])) .brand{display:none}.modes button{font-size:.73rem;padding:0 4px}.bar{gap:4px}.comparebar{padding:6px 4px}.matrix>div{font-size:.78rem}}
 
 body.empty main,body.empty .bar button,body:not(.empty) #start{display:none}
-.empty .tag{display:inline-flex}.empty .bar{height:74px}
+.empty .bar{height:74px}
 #start{max-width:1030px;display:flex;flex-direction:column;min-height:calc(100svh - 100px);justify-content:center;padding:40px 0 65px}
 .launch{display:flex;align-items:center;position:relative;border:1px solid #28404e;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 78% 46%,#1a3944,#111f2c 52%,#111c29 85%);padding:24px 4% 24px 7%;box-shadow:0 20px 80px #030e171f}
 .copy{flex:1;z-index:1}.kicker{font-size:.8rem;font-weight:bold;color:var(--mint);letter-spacing:.13em}
@@ -144,7 +144,7 @@ body.empty main,body.empty .bar button,body:not(.empty) #start{display:none}
 .dragging .launch,.dragging #panel{outline:2px dashed var(--mint);outline-offset:3px}
 :lang(ja){word-break:normal}
 @media(max-width:900px){.launch{padding:42px 4% 42px 5%}.art{width:44%;margin-left:1%}.copy p{font-size:1rem}}
-@media(max-width:700px){.bar .tag{display:none}.bar{gap:7px}
+@media(max-width:700px){.bar{gap:7px}
  .bar button{padding:0 8px!important;font-size:.82rem!important}.bar button i{display:none}.bar .brand{gap:1px}.bar .brand strong{font-size:1.04rem}
  body:not(.empty) .brand .mark{display:none}
  .empty .bar{height:59px}#start{min-height:calc(100svh - 65px);padding:22px 0;max-width:480px}
@@ -248,7 +248,7 @@ body.coaching .analysis,body.coaching #comparison,body:not(.coaching) #coachBox,
  #coachGraph{grid-area:2/2/5/3}#coachCue{grid-area:4/1/6/2;align-self:start;margin-top:14px}
  .clipTools{grid-area:5/2;margin:9px 0 0}#coachFormula{grid-area:6/1/7/3}
 }
-@media(max-width:760px){#demoLang{display:none}.tag{display:none}}
+@media(max-width:760px){#demoLang{display:none}}
 @media(max-width:650px){
  #coachBox{padding:14px 16px 10px}#tabs{height:49px;min-height:49px;gap:6px;padding:0 13px}
  #tabs button{font-size:.93rem}#coachOptions{margin-bottom:15px}
@@ -269,7 +269,7 @@ body.coaching .analysis,body.coaching #comparison,body:not(.coaching) #coachBox,
 <body class="empty">
 <header><div class="wrap bar">
 <div class="brand"><svg class="mark" viewBox="0 0 44 40" aria-hidden="true"><path d="M4 22Q7 12 21 7L20 10Q12 14 10 20C8 28 25 26 39 15C31 27 12 34 6 29L1 32L4 25Z" fill="currentColor"/><circle cx="29" cy="11" r="7.5" fill="currentColor"/><path d="M25 5Q30 10 24 17M34 6Q29 11 34 16" fill="none" stroke="#101821" stroke-width="1.7"/></svg><strong>SWING<span>LAB</span></strong></div>
-<span class="tag">SnowRomance</span><div class="spacer"></div>
+<div class="spacer"></div>
 <span id="localOnly"></span>
 <a id="demoLang" href="?lang=ja">日本語</a>
 <button id="home" hidden>예시 보기</button>
@@ -406,6 +406,21 @@ function nearest(p,a,b){
   let v=sub(b,a), t=clamp(dot(sub(p,a),v)/(dot(v,v)||1),0,1);
   return add(a,scale(v,t));
 }
+// In world space, +X faces the plate for a left-handed batter, -X for a right-handed one.
+// Vote once per log so a crossed grip in the follow-through never flips the view.
+function stanceSide(ref,dt,pose,grips,ball){
+  const sign=(x,threshold)=>abs(x)>threshold?Math.sign(x):0;
+  const end=round(ref),start=max(0,end-round(.15/dt));
+  let feet=0,hands=0;
+  for(let i=start;i<=end;i++){
+    const toes=(pose(i,19)[0]-pose(i,15)[0]+pose(i,20)[0]-pose(i,18)[0])/2;
+    feet+=sign(toes,.03);
+    hands+=sign(grips[i][0]-pose(i,0)[0],.08);
+  }
+  const footSide=Math.sign(feet),gripSide=Math.sign(hands);
+  const ballSide=sign(ball(ref)[0]-pose(ref,0)[0],.15);
+  return Math.sign(footSide+gripSide+ballSide)||footSide||gripSide||1;
+}
 function parse(d){
   if(d?.kind!=='batting-replay'||d.version!==1)throw Error((JA?"batting-replay バージョン1のJSONを選んでください。":'batting-replay 버전 1의 JSON을 선택해 줘.'));
   const {frameCount:n,frameDelta:dt,ballPos:balls,batPos:grips,batEuler:angles,bonePos:bones,boneCount:b}=d;
@@ -435,7 +450,7 @@ function parse(d){
   let ref=hit??grips.reduce((best,p,i)=>dist(p,balls[i])<dist(grips[best],balls[best])?i:best,0);
   let anchor=pose(ref,0),baseY=min(...Array.from({length:n},(_,i)=>min(bones[b*i+19][1],bones[b*i+20][1])));
   const floorY=baseY-.025,origin=[anchor[0],floorY,anchor[2]];
-  let side=sample(grips,ref)[0]-anchor[0]>=0?1:-1;
+  const side=stanceSide(ref,dt,pose,grips,ball);
   let bodyH=clamp(pose(0,4)[1]-floorY,.8,3), bodyCenter=add(origin,[side*bodyH*.217,bodyH*.624,0]);
   let bounds=[0,1,2].map(k=>{const vals=balls.map(v=>v[k]);vals.push(origin[k],bodyCenter[k]);return [min(...vals),max(...vals)]});
   const flightCenter=bounds.map(v=>(v[0]+v[1])/2);
@@ -512,14 +527,22 @@ function draw3D(){
    type(c,x+62,y,fmt(times[i]*rigs[i].dt,3)+' s',tone,13,'center',600)
  }
 }
+function cameraBasis(s){
+ // An overlay must share one projection. In split view each batter gets their own.
+ const subject=pair?.layout==='over'?pair.logs[0]:s;
+ const side=preset==='free'||preset==='side'?subject.side:1;
+ const yaw=side*views[preset][0]*deg+orbit;
+ const x=sin(yaw),z=cos(yaw),u=sin(pitch),v=cos(pitch);
+ return {right:[z,0,x],toward:[x*v,u,-z*v],up:[-x*u,v,z*u]};
+}
 function pairFit(w,h,rigs,offsets,split){
- let key=[w,h,yaw,pitch,cam,pair.coord,split].join(',');
+ let key=[w,h,preset,orbit,pitch,cam,pair.coord,split].join(',');
  if(pair.fit?.key===key)return pair.fit;
  let lowX=Infinity,highX=-Infinity,lowY=Infinity,highY=-Infinity;
- let center=D.bodyCenter;
- const right=[cos(yaw),0,sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)];
+ const center=split&&rigs[0].side!==rigs[1].side
+   ?interp(rigs[0].bodyCenter,add(rigs[1].bodyCenter,offsets[1]),.5):D.bodyCenter;
  for(let i=0;i<2;i++){
-   let s=rigs[i],delta=sub(offsets[i],center);
+   const s=rigs[i],delta=sub(offsets[i],center),{right,up}=cameraBasis(s);
    function include(p,r){
     const v=add(p,delta),x=dot(v,right),y=-dot(v,up);
     lowX=min(lowX,x-r);highX=max(highX,x+r);lowY=min(lowY,y-r);highY=max(highY,y+r)
@@ -539,13 +562,13 @@ function renderSwing(D,frame,c,w,h,opts=null){
   const ballHue=opts?ink:amber,alpha=ghost?.64:1;
   const violet=(a,b)=>second?b:a;
   const compact=w<530,flight=cam==='flight',f=frame,A=D.bat(f),center=opts?sub(opts.view.center,opts.offset):flight?D.flightCenter:D.bodyCenter;
-  const right=[cos(yaw),0,sin(yaw)],toward=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)];
+  const {right,up,toward}=cameraBasis(D);
   const xyz=p=>{let v=sub(p,center);return [dot(v,right),-dot(v,up),dot(v,toward)]};
   const base=D.bodyH/1.75;let k=min((h-(compact?57:76))/(2.57*base),(w-(compact?12:34))/(3.47*base));
   let cx=w*.5,cy=h*.51;
   if(opts){({k,cx,cy}=opts.view)}else if(!flight){
     // Fit the recorded follow-through once per view. The camera stays fixed during playback.
-    let key=[w,h,yaw,pitch].join(',');
+    let key=[w,h,preset,orbit,pitch].join(',');
     if(D.fit?.key!==key){
       let loX=-.1,hiX=.1,loY=-.1,hiY=.1;
       function include(v,pad){
@@ -935,7 +958,7 @@ const fmt=(v,n=1,sign=false)=>finite(v)?(sign&&v>0?'+':'')+v.toFixed(n):'—';
 const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
 const put=(id,s)=>{let n=$(id);if(n.textContent!==s)n.textContent=s};
 const layer={body:true,trail:true,travel:true},views={free:[132,16],catcher:[180,0],pitcher:[0,0],side:[90,0],top:[180,90],flight:[90,7]};
-let D,frame=0,cam='free',yaw,pitch,zoom=1,loop=true,playing=false,prevTime=0,raf=0,tab=0,initial=true,series=[],minY,maxY;
+let D,frame=0,cam='free',preset='free',orbit=0,pitch,zoom=1,loop=true,playing=false,prevTime=0,raf=0,tab=0,initial=true,series=[],minY,maxY;
 const signed=(v,unit='°')=>finite(v)?fmt(v,1,true)+unit:'—';
 function newData(d,name,original=false,prepared=false,at=null){
   let parsed=prepared?d:Object.assign(parse(d),{name,original});pause();D=parsed;pair=null;
@@ -953,6 +976,7 @@ function describe(){
   [lang('피드백 읽는 법','アドバイスの読み方'),lang('피드백은 선택한 150ms 구간을 기준으로 계산해요. 자세 변화 탭은 로그 첫 자세와 비교해요. VR 트래킹, 아바타 관절 추정, 게임의 타격 보정이 반영될 수 있어요. 다음 스윙에서 한 가지씩 바꿔보는 연습용 제안이에요.','アドバイスは選択した150ms、姿勢変化は最初の姿勢を基準とします。VRトラッキング、アバターの推定、ゲームの補正が影響します。練習の参考としてご利用ください。')],
   [(JA?"記録と時間":'기록과 시간'),D.n+(JA?"フレームにボールの位置、バットの位置と回転、身体の座標が":'개 프레임에 공의 위치, 배트의 위치 및 회전, 신체 좌표 ')+D.b+(JA?"個ずつ記録されています。 ":'개가 담겨 있어요. ')+fmt(D.dt*1000,2)+(JA?" ms間隔で、全体は":' ms 간격으로 첫 프레임부터 마지막까지 ')+fmt(D.dur,3)+(JA?"秒です。ボールと身体の位置は線形補間し、バットの回転はクォータニオンで球面線形補間しています。":'초예요. 공과 신체 위치는 선형 보간하고 배트의 회전은 쿼터니언으로 변환해 구면 선형 보간했어요.')],
   [(JA?"骨格と視点":'골격과 시점'),(JA?"関節名がないため、点の高さと間隔から0を腰、4を頭、6・10を両肩、13・16を股関節と推定しました。骨格はアバターの座標です。手とバットは別々の記録なので離れて見えることがあります。つま先から地面を推定し、投手は−Z方向と仮定しました。":'관절 이름이 없어 좌표의 높이와 점 사이 거리를 바탕으로 0번은 골반, 4번은 머리, 6·10번은 양쪽 어깨, 13·16번은 양쪽 고관절로 추정했어요. 골격은 아바타 좌표를 보여줘요. 손과 배트는 독립된 기록이라 서로 떨어져 보일 수 있어요. 발끝 높이로 바닥을 추정했고 투수는 −Z 방향에 있다고 가정했어요.')],
+  [lang('타석과 카메라','打席とカメラ'),lang('발끝 방향과 골반을 기준으로 한 배트 손잡이와 공의 위치로 타석을 추정해요. 3D와 측면은 타자의 가슴 쪽에서 보여줘요. 나란히 볼 때는 각 타석에 맞추고, 겹쳐 볼 때는 A를 기준으로 해요.','つま先の向きと、腰に対するバットのグリップとボールの位置から打席を推定します。3Dと横からの視点は打者の胸側に合わせます。並べて表示するときはそれぞれの打席に、重ねるときはAに合わせます。')],
   [(JA?"バット先端の軌跡":'배트 끝 궤적'),(JA?"UnityのZ・X・Yの回転順序を仮定し、バットのローカル+Y方向に":'회전은 Unity 방식의 Z·X·Y 순서를 가정했어요. 배트의 로컬 +Y 방향에 ')+(D.hasLen?(JA?"記録上の長さ ":'기록된 길이 '):(JA?"仮の長さ ":'기본 가정값 '))+fmt(100*D.L,1)+(JA?" cmを適用しました。帯は直近0.24秒、点線は約0.08秒先までの動きです。":' cm를 적용했어요. 민트색 띠는 최근 0.24초의 움직임, 점선은 이후 약 0.08초의 경로예요.')+(D.checks.length?(JA?" ログ内のバット先端の座標":' 로그 속 배트 끝 좌표 ')+D.checks.length+(JA?"点と、判定直後の1フレームまで再現した軌跡との最短距離の平均は":'개에서 판정 직후 한 프레임까지 복원한 궤적까지의 평균 최단거리는 ')+fmt(D.meanError*100)+(JA?" cmです。各座標に時刻がないため、同時刻での位置精度は不明です。":' cm예요. 각 좌표의 시각이 없어 동일 시점의 위치 정확도는 알 수 없어요.'):'')],
   [(JA?"判定と表示":'판정과 실제 표시'),D.hit==null?(JA?"有効な打撃時刻がないため、インパクトに移動できません。":'유효한 타격 시각이 없어 임팩트 이동이 비활성화돼요.'):(JA?"ゲームに記録された打撃時刻は":'게임이 기록한 타격 시각은 ')+fmt(D.hit*D.dt,4)+(JA?"秒です。 ":'초예요. ')+(D.hasEvent?(JA?"この瞬間は打球の出発座標をボールの中心とし、前後のフレームとつないでいます。 ":'이 순간은 로그의 타구 출발 좌표를 공 중심으로 사용하고 양옆 프레임과 연결했어요. '):'')+(JA?"ボールの中心と推定バット軸の最短距離は":'이때 공 중심과 추정 배트 중심선의 최단거리는 ')+fmt(100*D.gap)+(JA?" cmです。 ":' cm예요. ')+(D.info.batTypeName==='Sweep'?(JA?"この記録にはSweep判定が使われました。 ":'이 기록에는 Sweep 판정이 사용됐어요. '):'')+(JA?"判定座標とフレーム記録には差があり、画面だけで芯に当たったか、空振りだったかは判断できません。":'판정용 좌표와 프레임 기록에는 차이가 있어 화면만으로 정타나 헛스윙을 판별할 수 없어요.')],
   [(JA?"数値の見方":'숫자 읽는 법'),(JA?"スイング速度はゲームのbaseBatSpeedKmh、打球速度と打出角は最終値です。打点の移動角は判定に使われた打点の速度ベクトルと水平面がなす角度です。肩や腰の回転は、左右の関節を結ぶ線が最初のフレームからXZ平面上で回った角度です。実際の体の回転や重心、視線とは異なる場合があります。":'배트 속도는 게임의 baseBatSpeedKmh, 타구 속도와 발사각은 최종 기록이에요. 타점 이동각은 판정에 사용한 타점 속도 벡터가 수평과 이루는 각도예요. 신체 회전은 첫 프레임에 비해 양쪽 관절을 잇는 선이 XZ 평면에서 얼마나 돌아갔는지 나타내요. 실제 몸의 회전, 무게중심, 시선과는 차이가 날 수 있어요.')],
@@ -1031,7 +1055,7 @@ function refresh(){
 }
 function syncLayers(){document.querySelectorAll('[data-layer]').forEach(b=>pressed(b,layer[b.dataset.layer]))}
 function setCam(name,draw=true){
-  cam=name;[yaw,pitch]=views[name].map(v=>v*deg);zoom=1;syncCam();if(draw)draw3D()
+  cam=preset=name;orbit=0;pitch=views[name][1]*deg;zoom=1;syncCam();if(draw)draw3D()
 }
 function syncCam(){document.querySelectorAll('[data-view]').forEach(b=>pressed(b,b.dataset.view===cam))}
 function pause(){
@@ -1087,7 +1111,7 @@ screen3d.onpointermove=e=>{
  if(pts.size!==1)return;
  let dx=now[0]-prev[0],dy=now[1]-prev[1];
  if(!dx&&!dy)return;
- if(cam!=='flight')cam='free';yaw+=dx*.009;pitch=clamp(pitch+dy*.008,-.15,PI/2);syncCam();draw3D()
+ if(cam!=='flight')cam='free';orbit+=dx*.009;pitch=clamp(pitch+dy*.008,-.15,PI/2);syncCam();draw3D()
 };
 screen3d.onlostpointercapture=screen3d.onpointerup=screen3d.onpointercancel=e=>pts.delete(e.pointerId);
 function graphSeek(e){let rect=$('chart').getBoundingClientRect();seek((e.clientX-rect.left-34)/(rect.width-49)*D.last)}
@@ -1409,7 +1433,10 @@ function bindCoach(){
    seek(coach.start);toggle();clip={to:coach.end};syncClip();
    if(innerWidth<=1000)$('viewport').scrollIntoView({block:'center',behavior:'smooth'})
  };
- $('cueView').onclick=()=>{if(pair)setLayout('over');setCam(topic==='turn'?'top':'side');seek(coach.end);
+ $('cueView').onclick=()=>{
+   const view=topic==='turn'?'top':'side';
+   if(pair)setLayout(view==='side'&&pair.logs[0].side!==pair.logs[1].side?'split':'over',false);
+   setCam(view,false);seek(coach.end);
    if(innerWidth<=1000)$('viewport').scrollIntoView({block:'center',behavior:'smooth'})};
  $('coachSync').onclick=()=>newPair(D,pair.logs[1],pair.layout,'hit',pair.coord,null,true);
  $('coachChart').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);seekCoach(e)};
